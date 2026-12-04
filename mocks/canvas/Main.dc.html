@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiz question</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ff7a3d}a:hover{color:#ff4f00}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #141517; color: #f1f1f2; font-family: Geist, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 8px 0 14px; height: 56px; background: #0b0b0c; border-bottom: 1px solid #2a2c30">
+    <span style="font-weight: 800; font-size: 17px; letter-spacing: -0.02em; white-space: nowrap">BestJob<span style="color: #ff4f00">4</span>U</span>
+    <nav aria-label="Pages" style="display: flex; gap: 0; font-size: 14px">
+      <a href="#" style="color: #f1f1f2; background: #26282c; border-radius: 8px; padding: 12px 7px; text-decoration: none">Quiz</a>
+      <a href="#" style="color: #a3a6ad; padding: 12px 7px; text-decoration: none">Results</a>
+      <a href="#" style="color: #a3a6ad; padding: 12px 7px; text-decoration: none">About</a>
+      <a href="#" style="color: #a3a6ad; padding: 12px 7px; text-decoration: none">Roadmap</a>
+    </nav>
+  </header>
+  <main style="flex: 1; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; justify-content: space-between; font-size: 14px; color: #a3a6ad">
+      <span>Question 21</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ad08a" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Progress saved</span>
+    </div>
+    <div style="height: 6px; background: #33363b; border-radius: 3px"><div style="width: 62%; height: 6px; background: #ff4f00; border-radius: 3px"></div></div>
+    <h1 style="margin: 8px 0 0; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 700">If you could only keep one, which matters more to you?</h1>
+    <p style="margin: -6px 0 0; color: #a3a6ad; font-size: 16px">Pick the one you would keep.</p>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <button style="text-align: left; min-height: 56px; padding: 14px 16px; border-radius: 10px; border: 1px solid #33363b; background: #1d1f22; color: #f1f1f2; font: 16px Geist, system-ui, sans-serif">Being the go-to expert in my field</button>
+      <button style="text-align: left; min-height: 56px; padding: 14px 16px; border-radius: 10px; border: 1px solid #33363b; background: #1d1f22; color: #f1f1f2; font: 16px Geist, system-ui, sans-serif">Both equally</button>
+      <button style="text-align: left; min-height: 56px; padding: 14px 16px; border-radius: 10px; border: 1px solid #33363b; background: #1d1f22; color: #f1f1f2; font: 16px Geist, system-ui, sans-serif">Authority to run a team or org</button>
+    </div>
+    <div style="display: flex; justify-content: space-between; gap: 10px; margin-top: 4px">
+      <button style="min-height: 48px; padding: 10px 18px; border-radius: 10px; border: 1px solid #33363b; background: transparent; color: #f1f1f2; font: 500 16px Geist, system-ui, sans-serif">← Back</button>
+      <button style="min-height: 48px; padding: 10px 18px; border-radius: 10px; border: 1px solid #33363b; background: transparent; color: #f1f1f2; font: 500 16px Geist, system-ui, sans-serif">Skip</button>
+    </div>
+    <p style="margin: auto 0 0; font-size: 13px; color: #a3a6ad; border-top: 1px solid #2a2c30; padding-top: 14px">No live ranking while you answer, so earlier answers don't steer later ones. Results appear once your top 10 settles, usually after 25–35 questions.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

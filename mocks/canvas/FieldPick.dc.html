@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pick your fields</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ff7a3d}a:hover{color:#ff4f00}
+</style>
+</helmet>
+<div style="width: 390px; height: 1000px; box-sizing: border-box; background: #141517; color: #f1f1f2; font-family: Geist, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 6px 0 14px; height: 56px; background: #0b0b0c; border-bottom: 1px solid #2a2c30">
+    <span style="font-weight: 800; font-size: 17px; letter-spacing: -0.02em; white-space: nowrap">BestJob<span style="color: #ff4f00">4</span>U</span>
+    <span style="font-size: 14px; color: #a3a6ad">Step 1 of 2</span>
+  </header>
+  <main style="flex: 1; padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+    <h1 style="margin: 0; font-size: 32px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 800">Which field should we match you in?</h1>
+    <p style="margin: 0; font-size: 16px; color: #c9cbcf">Pick the field of your degree or the one you want to move into. Similar degree titles are grouped under one field.</p>
+    <label style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border: 1px solid #33363b; border-radius: 10px; color: #a3a6ad; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a3a6ad" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Search your degree, e.g. BSTM, agribusiness</label>
+    <div role="radiogroup" aria-label="Field" style="display: flex; flex-direction: column; gap: 10px">
+      <button role="radio" aria-checked="false" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 24px; gap: 12px; align-items: center; text-align: left; padding: 14px; border-radius: 12px; border: 1px solid #33363b; background: #1d1f22; color: #f1f1f2; font: 16px Geist, system-ui, sans-serif">
+        <span style="width: 44px; height: 44px; border-radius: 10px; background: #3b2418; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff7a3d" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></span>
+        <span><b style="display: block; font-size: 17px">Computing &amp; IT</b><span style="font-size: 14px; color: #c9cbcf">BS CS, BSIT, BSIS, EMC, Data Science</span><span style="display: block; font-size: 13px; color: #a3a6ad; margin-top: 2px">161 roles</span></span>
+        <span style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #55585e"></span>
+      </button>
+      <button role="radio" aria-checked="false" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 24px; gap: 12px; align-items: center; text-align: left; padding: 14px; border-radius: 12px; border: 1px solid #33363b; background: #1d1f22; color: #f1f1f2; font: 16px Geist, system-ui, sans-serif">
+        <span style="width: 44px; height: 44px; border-radius: 10px; background: #16283a; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6fb8ff" stroke-width="2" aria-hidden="true"><path d="M2 16l20-6-3-2-6 2-6-5-2 1 4 5-5 2-2-1-1 1z"></path><path d="M3 21h18"></path></svg></span>
+        <span><b style="display: block; font-size: 17px">Tourism &amp; Hospitality</b><span style="font-size: 14px; color: #c9cbcf">BSTM, BS Tourism, Travel Mgmt, BSHM, BSHRM</span><span style="display: block; font-size: 13px; color: #a3a6ad; margin-top: 2px">Roles researched · app coming</span></span>
+        <span style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #55585e"></span>
+      </button>
+      <button role="radio" aria-checked="true" style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 24px; gap: 12px; align-items: center; text-align: left; padding: 14px; border-radius: 12px; border: 2px solid #ff4f00; background: #2a1d16; color: #f1f1f2; font: 16px Geist, system-ui, sans-serif">
+        <span style="width: 44px; height: 44px; border-radius: 10px; background: #1c3a2a; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ad08a" stroke-width="2" aria-hidden="true"><path d="M12 21V9"></path><path d="M12 13c-4 0-6-3-6-7 4 0 6 3 6 7z"></path><path d="M12 11c0-4 2-6 6-6 0 4-2 6-6 6z"></path><path d="M5 21h14"></path></svg></span>
+        <span><b style="display: block; font-size: 17px">Agribusiness &amp; Entrepreneurship</b><span style="font-size: 14px; color: #c9cbcf">Entrep. Agribusiness Track, BS Agribusiness (Mgmt), BSABME</span><span style="display: block; font-size: 13px; color: #a3a6ad; margin-top: 2px">Roles researched · app coming</span></span>
+        <span style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #ff4f00; display: grid; place-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: #ff4f00"></span></span>
+      </button>
+    </div>
+    <p style="margin: 0; font-size: 14px; color: #a3a6ad">Not sure? Start with your degree, then try another field from Settings. Roles that mix fields are on the Roadmap.</p>
+    <button style="margin-top: auto; min-height: 52px; border-radius: 10px; border: 0; background: #ff4f00; color: #fff; font: 700 17px Geist, system-ui, sans-serif">Continue with Agribusiness</button>
+    <p style="margin: 0; text-align: center; font-size: 13px; color: #a3a6ad">You can switch fields anytime in Settings.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

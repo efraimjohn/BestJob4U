@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Results across fields</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ff7a3d}a:hover{color:#ff4f00}
+</style>
+</helmet>
+<div style="width: 390px; height: 1060px; box-sizing: border-box; background: #141517; color: #f1f1f2; font-family: Geist, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 4px 0 14px; height: 56px; background: #0b0b0c; border-bottom: 1px solid #2a2c30">
+    <span style="font-weight: 800; font-size: 17px; letter-spacing: -0.02em; white-space: nowrap">BestJob<span style="color: #ff4f00">4</span>U</span>
+    <nav aria-label="Pages" style="display: flex; align-items: center; font-size: 14px">
+      <a href="#" style="color: #a3a6ad; padding: 12px 6px; text-decoration: none">Quiz</a>
+      <a href="#" style="color: #f1f1f2; background: #26282c; border-radius: 8px; padding: 12px 6px; text-decoration: none">Results</a>
+      <a href="#" style="color: #a3a6ad; padding: 12px 6px; text-decoration: none">About</a>
+      <a href="#" style="color: #a3a6ad; padding: 12px 6px; text-decoration: none">Roadmap</a>
+      <a href="#" aria-label="Settings" style="width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a3a6ad" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg></a>
+    </nav>
+  </header>
+  <main style="padding: 20px 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: end; gap: 10px">
+      <h1 style="margin: 0; font-size: 32px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 800">Your top 10</h1>
+      <span style="font-size: 13px; color: #a3a6ad; text-align: right">Agribusiness &amp; Entrepreneurship</span>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><button style="min-height: 40px; padding: 8px 14px; border-radius: 20px; border: 1px solid #33363b; background: #1d1f22; color: #f1f1f2; font: 600 14px Geist, system-ui, sans-serif">Filters</button><a href="#" style="display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; text-decoration: none">Switch field</a></div>
+    <div style="display: grid; grid-template-columns: 2em minmax(0, 1fr) 3.4em; gap: 8px; font-size: 13px; color: #a3a6ad; padding: 0 2px">
+      <span>#</span><span>Role · demand · PH pay/mo</span><span style="text-align: right">Fit</span>
+    </div>
+    <ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #33363b">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+        <li style="border-bottom: 1px solid #33363b">
+          <button style="width: 100%; display: grid; grid-template-columns: 2em minmax(0, 1fr) 3.4em; gap: 8px; align-items: center; text-align: left; padding: 13px 2px; background: transparent; border: 0; color: #f1f1f2; font: 16px Geist, system-ui, sans-serif">
+            <span style="{{r.rkStyle}}">{{r.rank}}</span>
+            <span><span style="display: block; font-weight: 700">{{r.title}}</span><span style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 4px; font-size: 13px; color: #a3a6ad"><span style="{{r.dStyle}}">{{r.demand}}</span>{{r.pay}}</span></span>
+            <span style="text-align: right; font-weight: 700">{{r.fit}}</span>
+          </button>
+        </li>
+      </sc-for>
+    </ol>
+    <p style="margin: 0; font-size: 13px; color: #a3a6ad">Example layout and role names. The real list, demand and pay come from the research step.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const D = {
+      Hot: 'padding: 2px 8px; border-radius: 10px; background: #ff4f00; color: #ffffff',
+      Growing: 'padding: 2px 8px; border-radius: 10px; background: #26282c; color: #4ad08a',
+      Stable: 'padding: 2px 8px; border-radius: 10px; background: #26282c; color: #c9cbcf',
+      '—': 'padding: 2px 8px; border-radius: 10px; background: #26282c; color: #a3a6ad'
+    };
+    const rows = [
+      ['Agribusiness Manager', '—', 'pay after research', '80%'],
+      ['Agricultural Extension Worker', '—', 'pay after research', '78%'],
+      ['Farm Manager / Supervisor', '—', 'pay after research', '76%'],
+      ['Agri Sales / Technical Representative', '—', 'pay after research', '74%'],
+      ['Food Quality Assurance Officer', '—', 'pay after research', '72%'],
+      ['Rural Bank Agri Loan Officer', '—', 'pay after research', '71%'],
+      ['Agri Supply Chain Coordinator', '—', 'pay after research', '69%'],
+      ['Cooperative Development Officer', '—', 'pay after research', '67%']
+    ].map((r, i) => ({ rank: i + 1, title: r[0], demand: r[1], dStyle: D[r[1]], pay: r[2], fit: r[3],
+      rkStyle: 'font-weight: 800; font-size: 20px; color: ' + (i === 0 ? '#ff4f00' : '#a3a6ad') }));
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>
