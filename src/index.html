@@ -104,6 +104,8 @@ li:first-child .rowbtn .rk{color:var(--acc)}
 .fj{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
 .fj h4{margin:4px 0 0;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
 .fj .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fj a.btn.all{min-height:48px;font-size:15px;background:var(--acc);border-color:var(--acc);color:#fff}
+.fj .ai{border-radius:24px}
 .fj a.btn{min-height:42px;padding:8px 6px;font-weight:600;font-size:14px;text-align:center;background:var(--panel)}
 .fj .warn{font-size:13px;background:var(--warnBg);color:var(--warn);border-radius:10px;padding:8px 10px}
 .fj .warn a{color:inherit}
@@ -568,7 +570,7 @@ function bindBlock(nx) {
 const FG = { 'Market': ['PH', 'Global'], 'Work mode': ['Remote-friendly', 'Hybrid', 'Mostly onsite'],
   'Track': ['Individual contributor', 'Lead / hybrid', 'Management', 'Client-facing', 'Independent'], 'Demand': ['Hot', 'Growing', 'Stable'] };
 // Find jobs (design rule, Soup picked option A 2026-12-04: every site group shown inside the card —
-// Philippines / Employers / Abroad — as plain buttons; DMW check on abroad routes; AI search button below, "coming soon").
+// Philippines / Employers / Abroad — as equal plain buttons under one "Search all" button (a Google site: search across the first group); DMW check on abroad routes; AI search: pill at the bottom, "coming soon", no colour yet).
 // Site list mirrors the sources Claude uses for Soup's Quest job hunts, plus field and destination sites.
 function jobQ(j) { return j.title.replace(/\s*\(.*?\)/g, '').split(' / ')[0].trim(); }
 function sitesFor(j) {
@@ -620,7 +622,12 @@ function jobLinks(j, i) {
   const f = sitesFor(j), a = x => `<a class="btn${x.emp ? ' emp' : ''}" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`;
   const groups = [[j.market && j.market.abroad_only ? 'Find jobs · abroad' : 'Find jobs · Philippines', f.main.concat(f.groups[0] && f.groups[0][0] === 'Philippines' ? f.groups[0][1] : [])]]
     .concat(f.groups.filter(g => g[0] !== 'Philippines').map(g => [g[0] === 'More abroad' ? 'More abroad' : g[0], g[1]]));
-  return `<div class="fj">${groups.filter(g => g[1].length).map(g => `<h4>${esc(g[0])}</h4><div class="g2">${g[1].map(a).join('')}</div>`).join('')}
+  const host = u => { const h = new URL(u).hostname.replace(/^www\./, ''); return h === 'linkedin.com' ? 'linkedin.com/jobs' : h; };
+  const doms = [...new Set(groups[0][1].filter(x => !x.emp && !/dmw\.gov|csc\.gov/.test(x.u)).map(x => host(x.u)))];
+  const where = j.market && j.market.abroad_only ? (j.market.destination === 'Cruise ship' ? 'cruise' : j.market.destination || '') : 'Philippines';
+  const gq = `"${jobQ(j)}" ${where} (${doms.map(d => 'site:' + d).join(' OR ')})`;
+  return `<div class="fj"><h4>Find jobs</h4><a class="btn primary all" href="https://www.google.com/search?q=${encodeURIComponent(gq)}" target="_blank" rel="noopener">Search all ${doms.length} sites at once</a>
+    <p class="mute" style="font-size:13px;margin:0">Or search one site:</p>${groups.filter(g => g[1].length).map(g => `<h4>${esc(g[0])}</h4><div class="g2">${g[1].map(a).join('')}</div>`).join('')}
     <button class="btn ai" disabled title="Coming soon">AI job search · coming soon</button>
     ${f.dmw ? `<div class="warn">Going abroad? Check the agency and its job order on <a href="https://dmw.gov.ph/inquiry/approved-job-orders" target="_blank" rel="noopener">DMW</a> before paying anything.</div>` : ''}
   </div>`;
