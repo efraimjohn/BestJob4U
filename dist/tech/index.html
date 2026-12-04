@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" data-field="computing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BestJob4U Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, confident and plain
+   IDEA a precision instrument: calm readings, no needle shown until the measurement is done
+   PICTURE the question itself while measuring; the ranked top-10 list as the result
+   COLOUR aluminium ground, black ink, orange pointer; night graphite
+   TYPE Geist 800 display + Geist text
+   LAYOUT one centred column for the quiz; results as a compact ranked list that expands per row */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#0b0b0c,#f1f1f2);--soft:light-dark(#2b2d31,#c9cbcf);--mute:light-dark(#55585e,#a3a6ad);--line:light-dark(#c9cbcf,#33363b);--chip:light-dark(#dcdde0,#26282c);--acc:#ff4f00;--accInk:light-dark(#b83700,#ff7a3d);--good:light-dark(#0d6e37,#4ad08a);--goodBg:light-dark(#d3efdf,#1c3a2a);--warn:light-dark(#8a5200,#f0b24a);--warnBg:light-dark(#f6e6c8,#3a2e17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--accInk)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(14px,4vw);padding-right:max(14px,4vw)}
+header{background:#0b0b0c;color:#f1f1f2;border-bottom:1px solid #2a2c30}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:56px;padding-right:max(8px,4vw)}
+.brand{font-weight:800;font-size:clamp(17px,2.2vw,21px);letter-spacing:-.02em;text-decoration:none;color:#f1f1f2;white-space:nowrap}
+.brand b{color:var(--acc)}
+nav{display:flex}
+nav a{color:#a3a6ad;text-decoration:none;padding:10px clamp(7px,1.2vw,14px);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;font-size:14px;white-space:nowrap}
+nav a[aria-current=page]{color:#f1f1f2;background:#26282c}
+nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding-block:clamp(20px,3vw,40px) 48px;overflow-x:clip}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;font-weight:800}
+h2{font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:28px 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+p{max-width:68ch}
+.mute{color:var(--mute)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:500;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.narrow{max-width:680px;margin:0 auto}
+/* start */
+.start{display:grid;gap:18px}
+.resume{border-color:var(--acc)}
+.cardhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cardhead h2{margin:0;font-size:20px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.facts b{display:block;font-size:clamp(24px,4vw,34px);line-height:1;letter-spacing:-.02em}
+.facts span{font-size:13px;color:var(--mute)}
+/* quiz */
+.qmeta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.saved{display:inline-flex;align-items:center;gap:6px}
+.saved svg{stroke:var(--good)}
+.track{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.track i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qtext{font-size:clamp(24px,3vw,30px);line-height:1.15;letter-spacing:-.01em;font-weight:700;margin:0 0 18px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:56px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:16px;transition:border-color .15s}
+.opt:hover{border-color:var(--acc)}
+.blk{display:grid;gap:14px}
+.blk .item{display:grid;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.navq{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:26px}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+/* results */
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.rhead h1{margin:0}
+.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 10px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true],.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.x{background:var(--chip);border-color:transparent}
+.sheet{display:grid;gap:12px;margin-bottom:14px}
+.fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fgroup>span{font-size:14px;color:var(--mute);width:100%}
+.cols3{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center}
+.lhead{font-size:13px;color:var(--mute);padding:0 4px 6px}
+.lhead span:last-child{text-align:right}
+ol.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ol.list li{border-bottom:1px solid var(--line)}
+ol.list li.open{background:var(--panel)}
+.rowbtn{width:100%;text-align:left;padding:14px 4px;background:transparent;border:0;cursor:pointer}
+.rowbtn .rk{font-weight:800;font-size:20px;color:var(--mute)}
+li:first-child .rowbtn .rk{color:var(--acc)}
+.rowbtn .t{display:block;font-weight:700;font-size:16px}
+.rowbtn .sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:13px;color:var(--mute)}
+.rowbtn .ft{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.rowbtn .ft small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.badge{padding:2px 8px;border-radius:10px;background:var(--chip);color:var(--soft);white-space:nowrap}
+.badge.hot{background:var(--acc);color:#fff}
+.badge.growing{background:var(--goodBg);color:var(--good)}
+.badge.cooling{background:var(--warnBg);color:var(--warn)}
+.pay{white-space:nowrap}
+.det{padding:0 14px 18px calc(2.2em + 14px);display:grid;gap:10px;font-size:15px}
+@media(max-width:600px){.det{padding:0 14px 18px}}
+.det p{margin:0}
+.det b{font-weight:600}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px 14px;font-size:14px;border-top:1px solid var(--line);padding-top:10px;color:var(--mute)}
+.kv b{display:block;color:var(--ink);font-weight:600;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tags span{padding:3px 9px;border-radius:12px;background:var(--chip)}
+.notice{border-left:4px solid var(--warn);padding:8px 12px;background:var(--warnBg);border-radius:0 8px 8px 0;margin:12px 0;font-size:15px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 6em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.bar{height:8px;background:var(--chip);border-radius:4px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:4px}
+details{margin-top:18px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.prose li{margin-bottom:6px;max-width:75ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:16px}
+.cards .panel p{margin:0}
+.lead{font-size:13px;color:var(--accInk);font-weight:600;margin-bottom:4px}
+footer{padding:22px 0 40px;font-size:14px;color:var(--mute)}
+.hide{display:none!important}
+.gear{color:#a3a6ad;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:8px}
+.gear[aria-current=page]{color:#f1f1f2;background:#26282c}
+.fieldchip{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.fieldchip .chip{cursor:default}
+.flist{display:grid;gap:10px}
+.fopt{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:10px;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;align-items:start}
+.fopt[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.fopt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--mute);margin-top:3px}
+.fopt[aria-checked=true] .dot{border:6px solid var(--acc)}
+.fopt b{display:block;font-size:17px}
+.fopt small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.fopt .hit{color:var(--accInk);font-weight:600}
+.search{width:100%;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.setgroup{display:grid;gap:10px;margin-bottom:26px}
+.setgroup h2{margin:0}
+.sendbox{display:grid;gap:10px;margin-top:14px}
+.sendbox ul{margin:0;padding-left:20px;font-size:14px;color:var(--soft)}
+.dtable{width:100%;border-collapse:collapse;font-size:14px}
+.dtable th,.dtable td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.dtable th{color:var(--mute);font-weight:500}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) 7em 2em;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:10px}
+.stat div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:28px;line-height:1}
+.stat span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+:root{--acc:#ff4f00;--accInk:light-dark(#b83700,#ff7a3d)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#quiz">BestJob<b>4</b>U</a>
+  <nav aria-label="Pages">
+    <a href="#quiz" id="nav-quiz">Quiz</a>
+    <a href="#results" id="nav-results">Results</a>
+    <a href="#about" id="nav-about">About</a>
+    <a href="#roadmap" id="nav-roadmap">Roadmap</a>
+    <a href="#settings" id="nav-settings" class="gear" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section id="v-quiz"><p class="mute">Loading…</p></section>
+  <section id="v-results" class="hide"></section>
+  <section id="v-about" class="hide"></section>
+  <section id="v-roadmap" class="hide"></section>
+  <section id="v-settings" class="hide"></section>
+  <section id="v-dashboard" class="hide"></section>
+</main>
+<footer class="wrap">BestJob4U · market data as of Nov 2026 · a guide, not a verdict. Check roles against real postings before you move.</footer>
+
+<script src="engine.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'bestjob4u.v2';
+const DASH = document.documentElement.dataset.mode === 'dash';
+// Dedicated versions set data-field on <html>: one field, no picker, own storage key.
+const FIXED = document.documentElement.dataset.field || null;
+const SKEY = FIXED ? KEY + '.' + FIXED : KEY;
+let E = null, D = null, QD = null;
+// Persisted root: one quiz slot per field. S always points at the current field's slot.
+const FIELDS = [
+  { id: 'computing', name: 'Computing & IT', isced: 'ISCED-F 06', jobs: 'data/jobs.json', qs: 'data/questions.json',
+    aliases: ['BS Computer Science', 'BS Information Technology', 'BS Information Systems', 'BS Entertainment & Multimedia Computing', 'BS Data Science'] },
+  { id: 'tourism_hospitality', name: 'Tourism & Hospitality', isced: 'ISCED-F 1015 + 1013', jobs: 'data/jobs_tourism_hospitality.json', qs: 'data/questions_tourism_hospitality.json',
+    aliases: ['BS Tourism Management (BSTM)', 'BS Tourism', 'BS Travel Management', 'BS Hospitality Management (BSHM)', 'BS Hotel & Restaurant Management (BSHRM)', 'BS Hospitality & Tourism Management'] },
+  { id: 'agribusiness', name: 'Agribusiness & Entrepreneurship', isced: 'ISCED-F 0413 + 081', jobs: 'data/jobs_agribusiness.json', qs: 'data/questions_agribusiness.json',
+    aliases: ['BS Entrepreneurship – Agribusiness Track', 'BS Agribusiness', 'BS Agribusiness Management', 'BS Agribusiness Management & Entrepreneurship', 'BS Agriculture major in Agribusiness'] },
+];
+const SOON = ['Agriculture & Fisheries', 'Business & Entrepreneurship (general)', 'Engineering', 'Healthcare', 'Education'];
+const slot = () => ({ answers: [], done: false, last: null });
+let ROOT = { field: null, byField: {}, savedAt: 0 };
+let S = slot();
+const cache = {};
+let mode = 'start';        // quiz view: 'start' | 'run'
+let pending = {}, filters = {}, sheetOpen = false, openRow = 0, sendOpen = false, sendName = '';
+let store = { db: null, ref: null, where: 'browser', busy: false, again: false };
+
+/* ---------- persistence: Claude account (db) with browser fallback ---------- */
+function saveLocal() { try { localStorage.setItem(SKEY, JSON.stringify(ROOT)); } catch {} }
+// Old saves held a single tech quiz; move it into the Computing slot.
+function migrate(x) {
+  if (!x || typeof x !== 'object') return null;
+  if (x.byField) return x;
+  if (Array.isArray(x.answers)) return { field: 'computing', byField: { computing: { answers: x.answers, done: !!x.done, last: x.last || null } }, savedAt: x.savedAt || 0 };
+  return null;
+}
+function loadLocal() { try { return JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch { return null; } }
+async function saveRemote() {
+  if (!store.ref) return;
+  if (store.busy) { store.again = true; return; }        // one write at a time
+  store.busy = true;
+  try { await store.ref.set(JSON.parse(JSON.stringify(ROOT))); store.where = 'account'; }
+  catch (e) { if (e && e.code === 'unavailable') { store.again = true; } else { store.ref = null; store.where = 'browser'; } }
+  store.busy = false;
+  if (store.again) { store.again = false; setTimeout(saveRemote, 400); }
+}
+function persist() { ROOT.savedAt = Date.now(); if (ROOT.field) ROOT.byField[ROOT.field] = S; saveLocal(); saveRemote(); }
+async function connectAccount() {
+  try {
+    const cl = window.claude; if (!cl || !cl.use) return;
+    const [db, user] = await Promise.all([cl.use('db'), cl.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    store.db = db; store.ref = db.doc('data/users/' + id + '/state');
+    const snap = await Promise.race([store.ref.get(), new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), 10000))]);
+    store.where = 'account';
+    const remote = migrate(snap.exists ? snap.data() : null);
+    if (remote && (remote.savedAt || 0) > (ROOT.savedAt || 0)) {
+      ROOT = JSON.parse(JSON.stringify(remote)); saveLocal();
+      if (ROOT.field) await setField(ROOT.field, true); else route(true);
+    } else if (ROOT.savedAt) saveRemote();
+    else refreshSavedLabel();
+  } catch { store.ref = null; store.where = 'browser'; }
+}
+function refreshSavedLabel() { const el = $('#savedWhere'); if (el) el.textContent = savedText(); }
+const savedText = () => 'Saved in this browser';
+
+/* ---------- helpers ---------- */
+const lab = d => D.trait_model.dimensions[d].label.replace(/ \(.*\)/, '');
+const low = d => lab(d).toLowerCase().replace('ai / ml', 'AI/ML');
+const php = n => '₱' + Math.round(n / 1000) + 'k';
+const usd = n => n ? '$' + Math.round(n / 1000) + 'k' : 'n/a';
+const pct = x => Math.round(Math.max(0, Math.min(1, x)) * 100);
+const DL = { hot: 'Hot', growing: 'Growing', stable: 'Stable', cooling: 'Cooling' };
+const PRES = { high: 'Many', medium: 'Some', low: 'Few' };
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : new Date(t).toLocaleDateString(); };
+const adaptiveTypes = ['likert', 'choice', 'forced'];
+const FD = () => FIELDS.find(f => f.id === ROOT.field) || FIELDS[0];
+const isTech = () => !D || D.kind !== 'field';
+async function loadField(id) {
+  if (!cache[id]) { const f = FIELDS.find(x => x.id === id); const [j, q] = await Promise.all([fetch(f.jobs).then(r => r.json()), fetch(f.qs).then(r => r.json())]); cache[id] = { D: j, QD: q, E: Engine.init(j, q) }; }
+  return cache[id];
+}
+async function setField(id, keepScroll) {
+  const c = await loadField(id);
+  if (ROOT.field && ROOT.field !== id) ROOT.byField[ROOT.field] = S;
+  ROOT.field = id; D = c.D; QD = c.QD; E = c.E; S = ROOT.byField[id] || slot(); ROOT.byField[id] = S;
+  filters = {}; sheetOpen = false; openRow = 0; mode = 'start';
+  renderStatic(); route(keepScroll);
+}
+const hasAdaptive = () => S.answers.some(a => E.qById[a.qid] && adaptiveTypes.includes(E.qById[a.qid].type) && a.opt != null);
+
+/* ---------- save codes (no account: progress packed into a code the person keeps) ----------
+   Format: BJ1 then one block per field, joined by '.': field digit, done flag (0/1), then answers.
+   Each answer = 2 base36 chars for the question's index + 1 char option (base36, 'z' = skipped).
+   Dealbreaker block = '!!' + one letter per dealbreaker (e/p/o/b); priority block = '##' + one digit per priority. */
+const DBL = { exclude: 'e', penalize: 'p', ok: 'o', bonus: 'b' }, DBR = { e: 'exclude', p: 'penalize', o: 'ok', b: 'bonus' };
+function encodeField(fid, sl, qd) {
+  const qs = qd.questions, idx = Object.fromEntries(qs.map((q, i) => [q.id, i]));
+  const dq = qs.filter(q => q.type === 'dealbreaker'), pq = qs.filter(q => q.type === 'priority');
+  let out = FIELDS.findIndex(f => f.id === fid) + (sl.done ? '1' : '0');
+  for (const a of sl.answers) {
+    if (a.qid === 'block_dealbreakers') out += '!!' + dq.map(q => DBL[a.values[q.flag]] || 'o').join('');
+    else if (a.qid === 'block_priorities') out += '##' + pq.map(q => a.values[q.key] ?? 1).join('');
+    else if (a.qid in idx) out += idx[a.qid].toString(36).padStart(2, '0') + (a.opt == null ? 'z' : a.opt.toString(36));
+  }
+  return out;
+}
+function decodeField(str, qd) {
+  const qs = qd.questions, dq = qs.filter(q => q.type === 'dealbreaker'), pq = qs.filter(q => q.type === 'priority');
+  const answers = []; let i = 2;
+  while (i < str.length) {
+    if (str.startsWith('!!', i)) { const v = {}; dq.forEach((q, k) => v[q.flag] = DBR[str[i + 2 + k]] || 'ok'); answers.push({ qid: 'block_dealbreakers', values: v }); i += 2 + dq.length; }
+    else if (str.startsWith('##', i)) { const v = {}; pq.forEach((q, k) => v[q.key] = +str[i + 2 + k]); answers.push({ qid: 'block_priorities', values: v }); i += 2 + pq.length; }
+    else { const q = qs[parseInt(str.substr(i, 2), 36)], o = str[i + 2]; if (!q || o === undefined) throw new Error('bad code'); answers.push({ qid: q.id, opt: o === 'z' ? null : parseInt(o, 36) }); i += 3; }
+  }
+  return { answers, done: str[1] === '1' };
+}
+async function makeCode() {
+  if (ROOT.field) ROOT.byField[ROOT.field] = S;
+  const parts = [];
+  for (const f of FIELDS) { const sl = ROOT.byField[f.id]; if (sl && sl.answers.length) parts.push(encodeField(f.id, sl, (await loadField(f.id)).QD)); }
+  return parts.length ? 'BJ1' + parts.join('.') : '';
+}
+async function loadCode(raw) {
+  const code = String(raw || '').trim().replace(/\s+/g, '');
+  if (!code.startsWith('BJ1') || code.length < 6) throw new Error('That does not look like a BestJob4U save code.');
+  let first = null;
+  for (const part of code.slice(3).split('.')) {
+    const f = FIELDS[+part[0]]; if (!f) throw new Error('bad field');
+    if (FIXED && f.id !== FIXED) continue;
+    const c = await loadField(f.id); const { answers, done } = decodeField(part, c.QD);
+    const sl = { answers, done, last: null };
+    if (done && answers.length) { const r = Engine.results(c.E, answers); sl.last = { at: Date.now(), n: answers.length, top: r.top.map(x => x.job.title) }; }
+    ROOT.byField[f.id] = sl; first = first || f.id;
+  }
+  if (!first) throw new Error('This code is for another BestJob4U version.');
+  await setField(first, true); persist();
+  return first;
+}
+
+/* ---------- owner dashboard: results friends chose to send, pasted in by the owner ---------- */
+const OWN = { db: null, ok: false, rows: [], loaded: false, err: '' };
+async function connectOwner() {
+  try {
+    const cl = window.claude; if (!cl || !cl.use) return;
+    const [db, user] = await Promise.all([cl.use('db'), cl.use('user')]);
+    if (!db || !user || !(await user.isOwner())) { OWN.err = 'Only the creator of BestJob4U can see this page.'; if (cur() === 'dashboard') renderDashboard(); return; }
+    OWN.db = db; OWN.ok = true; if (cur() === 'settings') renderSettings();
+    const t = setTimeout(() => { if (!OWN.loaded) { OWN.err = "Saved results can't be reached yet."; if (cur() === 'dashboard') renderDashboard(); } }, 10000);
+    db.collection('responses').onSnapshot(snap => {
+      if (!snap.metadata.fromCache) { clearTimeout(t); OWN.err = ''; }
+      OWN.loaded = true; OWN.rows = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+      if (cur() === 'dashboard') renderDashboard();
+    }, e => { clearTimeout(t); OWN.err = 'Saved results could not be loaded (' + e.code + ').'; if (cur() === 'dashboard') renderDashboard(); });
+  } catch {}
+}
+const cur = () => (location.hash || '#quiz').slice(1);
+async function parseMessages(txt) {
+  const out = [];
+  const blocks = String(txt).split(/(?=My BestJob4U result)/);
+  for (const b of blocks) {
+    const m = b.match(/BJ1[0-9a-z!#.]+/i); if (!m) continue;
+    const from = ((b.match(/From:\s*(.+)/) || [])[1] || '').trim().slice(0, 40);
+    for (const part of m[0].slice(3).split('.')) {
+      const f = FIELDS[+part[0]]; if (!f) continue;
+      const c = await loadField(f.id); const { answers } = decodeField(part, c.QD);
+      const r = Engine.results(c.E, answers); const st = r.state;
+      out.push({ code: 'BJ1' + part, from, field: f.id, top: r.top.map(x => x.job.id), fit1: Math.round(r.top[0].fit * 100),
+        ctx: { years: st.ctx.years, market: st.ctx.market, pivot: st.ctx.pivot, ja: st.ctx.ja }, answers: answers.length,
+        hardNo: Object.entries(st.deal).filter(([, v]) => v === 'exclude').map(([k]) => k), addedAt: Date.now() });
+    }
+  }
+  return out;
+}
+let dashField = 'all', dashMsg = '';
+async function renderDashboard() {
+  const v = $('#v-dashboard');
+  if (!OWN.ok) { v.innerHTML = `<div class="narrow"><h1>Data</h1><p>${OWN.err ? esc(OWN.err) : 'Connecting… Only the creator of BestJob4U can see this page.'}</p></div>`; return; }
+  const titles = {}; for (const f of FIELDS) { const c = await loadField(f.id); c.D.jobs.forEach(j => titles[j.id] = j.title); }
+  const rows = OWN.rows.filter(r => dashField === 'all' || r.field === dashField);
+  const count = (arr) => { const m = {}; arr.forEach(x => m[x] = (m[x] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const bars = (list, lab, max) => list.slice(0, 10).map(([k, n]) => `<div class="hbar"><span>${esc(lab(k))}</span><span class="bar"><i style="width:${pct(n / max)}%"></i></span><b>${n}</b></div>`).join('') || '<p class="mute">No data yet.</p>';
+  const top1 = count(rows.map(r => r.top[0])), top10 = count(rows.flatMap(r => r.top)), mk = count(rows.map(r => r.ctx.market)), hn = count(rows.flatMap(r => r.hardNo || []));
+  const fname = id => (FIELDS.find(f => f.id === id) || {}).name || id;
+  const MK = { PH: 'Philippines only', Both: 'Both', Global: 'Abroad / global' };
+  v.innerHTML = `<div class="narrow" style="max-width:900px"><h1>Data</h1>
+    <p class="mute" style="margin:0 0 14px">Only you see this page. Results arrive only when a friend chooses to send you their message; paste it below to add it. Stored in this artifact's database, readable by you alone.</p>
+    ${OWN.err ? `<div class="notice">${esc(OWN.err)}</div>` : ''}
+    <div class="panel sendbox"><label for="paste" style="font-weight:600">Paste one or more result messages</label>
+      <textarea class="search" id="paste" rows="4" placeholder="My BestJob4U result … Result code: BJ1…" style="font:14px/1.4 ui-monospace,monospace"></textarea>
+      <div class="row"><button class="btn primary" id="addRes">Add</button><span class="mute" id="addMsg" aria-live="polite">${esc(dashMsg)}</span></div></div>
+    <div class="fbar">${[['all', 'All fields'], ...FIELDS.map(f => [f.id, f.name])].map(([k, n]) => `<button class="chip" data-df="${k}" aria-pressed="${dashField === k}">${esc(n)}</button>`).join('')}</div>
+    <div class="stat"><div><b>${rows.length}</b><span>results</span></div><div><b>${new Set(rows.map(r => r.from).filter(Boolean)).size}</b><span>named senders</span></div>
+      <div><b>${rows.length ? Math.round(rows.reduce((s, r) => s + r.fit1, 0) / rows.length) : 0}%</b><span>avg #1 fit</span></div><div><b>${rows.length ? Math.round(rows.reduce((s, r) => s + r.answers, 0) / rows.length) : 0}</b><span>avg answers</span></div></div>
+    <h2>Most common #1 role</h2>${bars(top1, k => titles[k] || k, top1[0] ? top1[0][1] : 1)}
+    <h2>Roles most often in a top 10</h2>${bars(top10, k => titles[k] || k, top10[0] ? top10[0][1] : 1)}
+    <h2>Where they want to work</h2>${bars(mk, k => MK[k] || k, mk[0] ? mk[0][1] : 1)}
+    <h2>Most common hard no</h2>${bars(hn, k => k.replace(/_/g, ' '), hn[0] ? hn[0][1] : 1)}
+    <h2>All results</h2>${rows.length ? `<div class="scroll"><table class="dtable"><thead><tr><th>Added</th><th>From</th><th>Field</th><th>Top 3</th><th></th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(new Date(r.addedAt).toLocaleDateString())}</td><td>${esc(r.from || 'Anonymous')}</td><td>${esc(fname(r.field))}</td><td>${r.top.slice(0, 3).map(k => esc(titles[k] || k)).join('<br>')}</td><td><button class="btn" data-del="${esc(r.id)}" aria-label="Delete this result">Delete</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="mute">No results yet.</p>'}
+    <div class="row" style="margin-top:14px"><button class="btn" id="csv">Copy as CSV</button><span class="mute" id="csvMsg" aria-live="polite"></span></div></div>`;
+  document.querySelectorAll('[data-df]').forEach(b => b.onclick = () => { dashField = b.dataset.df; renderDashboard(); });
+  $('#addRes').onclick = async () => {
+    let list = []; try { list = await parseMessages($('#paste').value); } catch { list = []; }
+    if (!list.length) { $('#addMsg').textContent = 'No result code found in that text.'; return; }
+    const have = new Set(OWN.rows.map(r => r.code)); let added = 0;
+    for (const r of list) { if (have.has(r.code)) continue; have.add(r.code); try { await OWN.db.collection('responses').add(r); added++; } catch (e) { dashMsg = e && e.code === 'quota_exceeded' ? 'The database is full. Delete some results first.' : 'Could not save. Try again.'; renderDashboard(); return; } }
+    dashMsg = added ? `Added ${added}.` : 'Already added.'; $('#paste').value = ''; renderDashboard();
+  };
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { try { await OWN.db.collection('responses').doc(b.dataset.del).delete(); } catch {} });
+  $('#csv').onclick = async () => {
+    const q = x => '"' + String(x ?? '').replace(/"/g, '""') + '"';
+    const csv = ['added,from,field,years,market,pivot,ja,answers,fit1,' + Array.from({ length: 10 }, (_, i) => 'top' + (i + 1)).join(',')]
+      .concat(rows.map(r => [new Date(r.addedAt).toISOString(), r.from, fname(r.field), r.ctx.years, r.ctx.market, r.ctx.pivot, r.ctx.ja, r.answers, r.fit1, ...r.top.map(k => titles[k] || k)].map(q).join(','))).join('\n');
+    try { await navigator.clipboard.writeText(csv); $('#csvMsg').textContent = 'Copied.'; } catch { $('#csvMsg').textContent = 'Copy was blocked by the browser.'; }
+  };
+}
+
+/* ---------- routing ---------- */
+const VIEWS = ['quiz', 'results', 'about', 'roadmap', 'settings', 'dashboard'];
+function route(keepScroll) {
+  let v = (location.hash || '#quiz').slice(1); if (!VIEWS.includes(v)) v = 'quiz';
+  const navOn = v === 'dashboard' ? 'settings' : v;
+  VIEWS.forEach(x => { $('#v-' + x).classList.toggle('hide', x !== v); const a = $('#nav-' + x); if (!a) return; if (x === navOn) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (!E) return;
+  if (DASH && v !== 'dashboard') { location.hash = '#dashboard'; return; }
+  if (v === 'dashboard') { renderDashboard(); if (!keepScroll) window.scrollTo(0, 0); return; }
+  if (v === 'settings') { renderSettings(); if (!keepScroll) window.scrollTo(0, 0); return; }
+  if (!ROOT.field && (v === 'quiz' || v === 'results')) { if (v === 'results') { location.hash = '#quiz'; return; } document.querySelectorAll('nav a').forEach(x => x.removeAttribute('aria-current')); renderPicker(); if (!keepScroll) window.scrollTo(0, 0); return; }
+  if (v === 'quiz') renderQuiz();
+  if (v === 'results') renderResults();
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+addEventListener('hashchange', () => route());
+
+/* ---------- field picker + settings ---------- */
+const ABBR = { computing: ['bscs', 'bsit', 'bsis', 'bsemc', 'bsds', 'computer', 'information', 'it', 'cs', 'data science', 'multimedia'],
+  tourism_hospitality: ['bstm', 'bshm', 'bshrm', 'bsthm', 'tourism', 'hospitality', 'hotel', 'restaurant', 'hrm', 'travel'],
+  agribusiness: ['bsab', 'bsabm', 'bsabme', 'agribusiness', 'agri', 'entrep', 'entrepreneurship', 'agriculture', 'farm'] };
+const norm = t => t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+function fieldMatches(f, q) {
+  q = norm(q); if (!q) return { ok: true, hit: null };
+  const words = q.replace(/^bs /, '').split(' ').filter(w => w.length > 1 || q.length <= 2);
+  if (!words.length) return { ok: true, hit: null };
+  const hit = f.aliases.find(a => { const aw = norm(a).split(' '); return words.every(w => aw.some(x => x.startsWith(w))); });
+  if (hit) return { ok: true, hit };
+  const toks = ABBR[f.id].join(' ').split(' ');
+  if (words.every(w => toks.some(t => t.startsWith(w) || (t.length >= 3 && w.startsWith(t))))) return { ok: true, hit: null };
+  return { ok: false };
+}
+function fieldList(sel, q, withStatus) {
+  const rows = FIELDS.map(f => ({ f, m: fieldMatches(f, q) })).filter(x => x.m.ok);
+  const plainAgri = /\bagri/.test(norm(q)) && !/business|entrep/.test(norm(q));
+  return (rows.length ? `<div class="flist" role="radiogroup" aria-label="Field of study">${rows.map(({ f, m }) => {
+    const sl = ROOT.byField[f.id]; const st = !withStatus || !sl ? '' : sl.last && sl.done ? ' · result ready' : sl.answers.length ? ` · ${sl.answers.length} answers saved` : '';
+    return `<button class="fopt" role="radio" aria-checked="${sel === f.id}" data-f="${f.id}"><span class="dot" aria-hidden="true"></span><span><b>${esc(f.name)}</b><small>${m.hit ? `<span class="hit">${esc(m.hit)}</span> · ` : ''}${esc(f.aliases.filter(x => x !== m.hit).slice(0, m.hit ? 3 : 4).join(' · '))}${f.aliases.length > 4 ? ' …' : ''}${esc(st)}</small></span></button>`;
+  }).join('')}</div>` : `<p>No match yet. Try your course abbreviation, like BSTM or BSIT.</p>`)
+  + (plainAgri ? `<p class="mute" style="font-size:14px;margin:8px 0 0">Plain BS Agriculture is coming later as its own field; Agribusiness is the closest for now.</p>` : '')
+  + `<p class="mute" style="font-size:13px;margin:12px 0 0">Coming later: ${esc(SOON.join(', '))}.</p>`;
+}
+let pickSel = null, pickQ = '';
+function renderPicker() {
+  const v = $('#v-quiz');
+  v.innerHTML = `<div class="narrow start"><div><h1>What did you study?</h1>
+    <p style="margin:0">Pick your field. Similar degree names are grouped together. You can switch later in Settings (the gear).</p></div>
+    <input class="search" id="fsearch" type="search" placeholder="Search your degree, e.g. BSTM, Agribusiness" aria-label="Search your degree" value="${esc(pickQ)}">
+    <div id="flist">${fieldList(pickSel, pickQ)}</div>
+    <div class="row"><button class="btn primary" id="fgo" ${pickSel ? '' : 'disabled'}>Continue</button><a class="btn" href="#settings">I have a save code</a></div></div>`;
+  const bind = () => document.querySelectorAll('#flist .fopt').forEach(b => b.onclick = () => { pickSel = b.dataset.f; $('#flist').innerHTML = fieldList(pickSel, pickQ); $('#fgo').disabled = false; bind(); });
+  bind();
+  $('#fsearch').oninput = e => { pickQ = e.target.value; $('#flist').innerHTML = fieldList(pickSel, pickQ); bind(); };
+  $('#fgo').onclick = async () => { if (!pickSel) return; await setField(pickSel); persist(); if (location.hash !== '#quiz') location.hash = '#quiz'; };
+}
+let setQ = '';
+function renderSettings() {
+  const v = $('#v-settings');
+  v.innerHTML = `<div class="narrow"><h1>Settings</h1>
+    ${FIXED ? '' : `<section class="setgroup"><h2>Field</h2><p class="mute" style="margin:0;font-size:15px">One field at a time. Each field keeps its own quiz progress and result.</p>
+      <input class="search" id="ssearch" type="search" placeholder="Search your degree" aria-label="Search your degree" value="${esc(setQ)}">
+      <div id="slist">${fieldList(ROOT.field, setQ, true)}</div></section>`}
+    <section class="setgroup"><h2>Save code</h2><p class="mute" style="margin:0;font-size:15px">No account needed. Your progress is kept in this browser. To continue on another device or browser, copy your save code and paste it there. It holds every field you've started.</p>
+      <div class="row"><button class="btn primary" id="mkCode">Get my save code</button></div>
+      <div id="codeOut" class="hide"><textarea class="search" id="codeTxt" rows="3" readonly aria-label="Your save code" style="font:14px/1.4 ui-monospace,monospace;resize:none"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" id="cpCode">Copy code</button><span class="mute" id="cpMsg" aria-live="polite"></span></div>
+        <p class="mute" style="margin:6px 0 0;font-size:13px">Anyone with this code can see your answers. Get a new code after you answer more.</p></div>
+      <label for="codeIn" style="font-weight:600;margin-top:6px">Load a save code</label>
+      <textarea class="search" id="codeIn" rows="2" placeholder="Paste a code that starts with BJ1" style="font:14px/1.4 ui-monospace,monospace;resize:none"></textarea>
+      <div class="row"><button class="btn" id="ldCode">Load</button><span class="mute" id="ldMsg" aria-live="polite"></span></div>
+      <p class="mute" style="margin:0;font-size:13px">Loading replaces progress in this browser for the fields in the code.</p></section>
+    ${OWN.ok ? `<section class="setgroup"><h2>Creator</h2><p class="mute" style="margin:0;font-size:15px">Only you see this. Collect results your friends choose to send you.</p><div class="row"><a class="btn primary" href="#dashboard">Open results dashboard</a><span class="mute" style="font-size:14px">${OWN.rows.length} collected</span></div></section>` : ''}
+    <section class="setgroup"><h2>Your data</h2><p class="mute" style="margin:0;font-size:15px">${savedText()}.</p>
+      <div class="row"><button class="btn" id="clr1" ${ROOT.field ? '' : 'disabled'}>Clear ${esc(ROOT.field ? FD().name : 'this field')} progress</button><button class="btn" id="clrAll">Clear everything</button><span class="mute" id="clrMsg" aria-live="polite"></span></div></section></div>`;
+  const bind = () => document.querySelectorAll('#slist .fopt').forEach(b => b.onclick = async () => { await setField(b.dataset.f, true); persist(); location.hash = '#quiz'; });
+  bind();
+  if ($('#ssearch')) $('#ssearch').oninput = e => { setQ = e.target.value; $('#slist').innerHTML = fieldList(ROOT.field, setQ, true); bind(); };
+  $('#mkCode').onclick = async () => { const c = await makeCode(); $('#codeOut').classList.remove('hide'); $('#codeTxt').value = c || 'Nothing to save yet. Answer a few questions first.'; };
+  $('#cpCode').onclick = async () => { try { await navigator.clipboard.writeText($('#codeTxt').value); $('#cpMsg').textContent = 'Copied.'; } catch { $('#codeTxt').select(); $('#cpMsg').textContent = 'Select the code and copy it.'; } };
+  $('#ldCode').onclick = async () => { try { await loadCode($('#codeIn').value); $('#ldMsg').textContent = 'Loaded.'; setTimeout(() => location.hash = S.done ? '#results' : '#quiz', 500); } catch (e) { $('#ldMsg').textContent = 'Could not load that code. Check that you copied all of it.'; } };
+  $('#clr1').onclick = () => { S = slot(); ROOT.byField[ROOT.field] = S; persist(); $('#clrMsg').textContent = 'Cleared.'; };
+  $('#clrAll').onclick = () => { ROOT = { field: ROOT.field, byField: {}, savedAt: 0 }; S = slot(); if (ROOT.field) ROOT.byField[ROOT.field] = S; persist(); $('#clrMsg').textContent = 'All progress cleared.'; };
+}
+
+/* ---------- start ---------- */
+function renderStart() {
+  const inProgress = S.answers.length && !S.done;
+  const ad = Engine.computeState(E, S.answers).adaptive;
+  const left = Math.max(2, Engine.CFG.MIN_ADAPTIVE + 10 - ad);
+  const prog = Math.min(95, Math.round(100 * S.answers.length / (S.answers.length + left)));
+  const last = S.last;
+  $('#v-quiz').innerHTML = `<div class="narrow start">
+    <div><h1>${isTech() ? 'Find the tech role that fits you and the market' : 'Find the ' + esc(FD().name) + ' role that fits you and the market'}</h1>
+    <p style="margin:0 0 12px">About 30 adaptive questions. Your top 10 is ranked by trait fit, then by 2026 demand ${isTech() ? 'in the Philippines and worldwide' : 'in the Philippines and abroad'}.</p>
+    ${FIXED ? '' : `<div class="fieldchip"><span class="mute">Field</span><span class="chip on">${esc(FD().name)}</span><a href="#settings" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600">Change</a></div>`}</div>
+    ${inProgress ? `<section class="panel resume"><div class="cardhead"><h2>Quiz in progress</h2><span class="mute" style="font-size:13px">saved ${ago(S.savedAt)}</span></div>
+      <div class="track" style="margin:12px 0"><i style="width:${prog}%"></i></div>
+      <p class="mute" style="margin:0 0 12px;font-size:15px">${S.answers.length} answers · about ${left} to go</p>
+      <div class="row"><button class="btn primary" id="resume" style="flex:1">Resume</button><button class="btn" id="over">Start over</button></div></section>`
+      : `<div class="row"><button class="btn primary" id="go">${last ? 'Retake the quiz' : 'Start the quiz'}</button><a class="btn" href="#about">How it works</a></div>`}
+    ${last ? `<section class="panel"><div class="cardhead"><h2>Last result</h2><span class="mute" style="font-size:13px">${esc(new Date(last.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}</span></div>
+      <p style="margin:8px 0 4px;font-size:15px">${last.top.slice(0, 3).map((t, i) => `#${i + 1} ${esc(t)}`).join(' · ')}</p>
+      <a href="#results" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none">Open full results →</a></section>` : ''}
+    <div class="facts"><div><b>${D.jobs.length}</b><span>roles</span></div><div>${isTech() ? `<b>${Object.keys(D.families).length}</b><span>families</span>` : `<b>${D.jobs.filter(j => j.market.abroad_only).length}</b><span>abroad routes</span>`}</div><div><b>~30</b><span>questions</span></div><div><b>${Object.keys(D.sources).length}</b><span>sources</span></div></div>
+    <p class="mute" style="margin:0;font-size:13px" id="savedWhere">Progress is saved in this browser as you go. To continue elsewhere, get a <a href="#settings">save code</a>.</p>
+  </div>`;
+  const go = $('#go'); if (go) go.onclick = () => { S.answers = []; S.done = false; persist(); mode = 'run'; renderQuiz(); };
+  const rs = $('#resume'); if (rs) rs.onclick = () => { mode = 'run'; renderQuiz(); };
+  const ov = $('#over'); if (ov) ov.onclick = () => { S.answers = []; S.done = false; persist(); mode = 'run'; renderQuiz(); };
+}
+
+/* ---------- quiz ---------- */
+function finish() {
+  const r = Engine.results(E, S.answers);
+  S.done = true; mode = 'start'; S.last = { at: Date.now(), n: S.answers.length, top: r.top.map(x => x.job.title) };
+  persist(); location.hash = '#results';
+}
+function renderQuiz() {
+  if (mode !== 'run' || S.done) { mode = 'start'; renderStart(); return; }
+  const nx = Engine.nextQuestion(E, S.answers);
+  if (nx.kind === 'done') { finish(); return; }
+  const ad = Engine.computeState(E, S.answers).adaptive; const total = S.answers.length;
+  const est = Math.max(0, Engine.CFG.MIN_ADAPTIVE + 10 - ad);
+  const prog = Math.min(96, Math.round(100 * total / (total + est + (nx.kind === 'block' ? 6 : 1))));
+  const body = nx.kind === 'block' ? blockScreen(nx) : questionScreen(nx.q);
+  $('#v-quiz').innerHTML = `<div class="narrow">
+    <div class="qmeta"><span>Question ${total + 1}${ad >= Engine.CFG.MIN_ADAPTIVE ? ' · almost done' : ' · about ' + (est + 2) + ' to go'}</span>
+      <span class="saved">${total ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span id="savedWhere">${savedText()}</span>` : ''}</span></div>
+    <div class="track"><i style="width:${prog}%"></i></div>
+    ${body}
+    <div class="navq">
+      <button class="btn" id="back">← Back</button>
+      <span class="row">
+        ${nx.kind === 'question' && nx.q.type !== 'context' ? '<button class="btn" id="skip">Skip</button>' : ''}
+        ${ad >= Engine.CFG.MIN_ADAPTIVE ? '<button class="btn" id="finish">See results now</button>' : ''}
+      </span>
+    </div>
+    <p class="note">No live ranking is shown while you answer, so early leaders can't steer later answers. Results appear once your top 10 settles, usually after 25–35 questions.</p>
+  </div>`;
+  $('#back').onclick = () => { if (S.answers.length) { S.answers.pop(); pending = {}; persist(); renderQuiz(); } else { mode = 'start'; renderStart(); } };
+  const sk = $('#skip'); if (sk) sk.onclick = () => { S.answers.push({ qid: nx.q.id, opt: null }); persist(); renderQuiz(); };
+  const fin = $('#finish'); if (fin) fin.onclick = finish;
+  if (nx.kind === 'question') document.querySelectorAll('.opt').forEach(b => b.onclick = () => { S.answers.push({ qid: nx.q.id, opt: +b.dataset.i }); persist(); renderQuiz(); window.scrollTo(0, 0); });
+  if (nx.kind === 'block') bindBlock(nx);
+}
+function questionScreen(q) {
+  const pre = q.type === 'forced' ? '<p class="mute" style="margin:-8px 0 16px">Pick the one you would keep.</p>' : q.type === 'tiebreak' ? '<p class="mute" style="margin:-8px 0 16px">A few close matches share this specialty.</p>' : '';
+  const text = q.type === 'forced' ? 'If you could only keep one, which matters more to you?' : q.text;
+  return `<p class="qtext">${esc(text)}</p>${pre}<div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.label)}</button>`).join('')}</div>`;
+}
+function blockScreen(nx) {
+  const isDeal = nx.id === 'block_dealbreakers';
+  const title = isDeal ? 'Any dealbreakers?' : 'What matters most to you?';
+  const sub = isDeal ? '“Hard no” removes those roles completely; “Prefer not” lowers them.' : 'Current market demand always counts heavily; these add your own weighting.';
+  const items = nx.qs.map(q => {
+    const key = q.flag || q.key; if (pending[key] === undefined) pending[key] = isDeal ? 'ok' : 1;
+    let text = isDeal ? q.text.replace('How do you feel about ', '') : q.text.replace('How important is this to you: ', '');
+    text = text.replace(/\?$/, ''); text = text.charAt(0).toUpperCase() + text.slice(1);
+    return `<div class="item"><span>${esc(text)}</span><span class="seg" data-k="${esc(key)}">${q.options.map(o => `<button data-v="${esc(o.value)}" aria-pressed="${String(pending[key]) === String(o.value)}">${esc(o.label)}</button>`).join('')}</span></div>`;
+  }).join('');
+  return `<p class="qtext">${title}</p><p class="mute" style="margin:-8px 0 16px">${sub}</p><div class="blk">${items}</div>
+    <div class="row" style="margin-top:16px"><button class="btn primary" id="cont">Continue</button></div>`;
+}
+function bindBlock(nx) {
+  const isDeal = nx.id === 'block_dealbreakers';
+  document.querySelectorAll('.seg').forEach(seg => seg.querySelectorAll('button').forEach(b => b.onclick = () => {
+    pending[seg.dataset.k] = isDeal ? b.dataset.v : +b.dataset.v;
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+  $('#cont').onclick = () => { S.answers.push({ qid: nx.id, values: { ...pending } }); pending = {}; persist(); renderQuiz(); window.scrollTo(0, 0); };
+}
+
+/* ---------- results ---------- */
+const FG = { 'Market': ['PH', 'Global'], 'Work mode': ['Remote-friendly', 'Hybrid', 'Mostly onsite'],
+  'Track': ['Individual contributor', 'Lead / hybrid', 'Management', 'Client-facing', 'Independent'], 'Demand': ['Hot', 'Growing', 'Stable'] };
+function whyText(r) {
+  const parts = r.why.map(w => `${w.u > 0.5 ? 'high' : 'low'} ${low(w.d)}`);
+  return parts.length ? `you both have ${parts.join(', ')}.` : 'a balanced match across many traits.';
+}
+function renderResults() {
+  const v = $('#v-results');
+  if (!hasAdaptive()) { v.innerHTML = `<div class="narrow"><h1>No results yet</h1><p>Take the quiz first. Results appear here and are saved with your progress.</p><a class="btn primary" href="#quiz">Go to the quiz</a></div>`; return; }
+  const filt = j => Object.values(filters).every(t => j.tags.includes(t));
+  const FGx = (D.ui && D.ui.filter_groups) || FG;
+  const res = Engine.results(E, S.answers, { filter: filt, n: 10 });
+  const st = res.state;
+  const cs = Object.values(st.conf).sort((a, b) => b - a).slice(0, 20);
+  const conf = pct(cs.reduce((a, b) => a + b, 0) / cs.length - 0.04 * res.issues.length);
+  const mk = st.ctx.market; const mkName = (D.ui && D.ui.market_names) ? D.ui.market_names[mk] : mk === 'PH' ? 'Philippine' : mk === 'Global' ? 'global' : 'Philippine and global';
+  const active = Object.entries(filters);
+  const items = res.top.map((r, i) => {
+    const j = r.job, m = j.market, open = i === openRow;
+    const gaps = r.gaps.length ? `<p><b>Skills to build:</b> ${r.gaps.map(g => esc(low(g.d))).join(', ')}.</p>` : '';
+    const fr = r.friction.length ? `<p><b>Watch out:</b> ${r.friction.map(f => `needs ${f.j > f.u ? 'more' : 'less'} ${esc(low(f.d))} than you prefer`).join('; ')}.</p>` : '';
+    const yrs = (r.yearsShort ? `<p><b>Experience:</b> usually wants ${j.min_years}+ years.</p>` : '') + (r.langGap ? `<p><b>Language:</b> ${isTech() ? 'needs JLPT N3 to apply, N2 for most dev roles.' : 'needs about JLPT N4 plus the skills test for this visa.'}</p>` : '') + (!isTech() && j.requirements ? `<p><b>Requirements:</b> ${esc(j.requirements)}.</p>` : '') + (!isTech() && m.abroad_pay ? `<p><b>Abroad:</b> ${esc(m.abroad_pay)}.</p>` : '');
+    return `<li class="${open ? 'open' : ''}">
+      <button class="rowbtn cols3" data-i="${i}" aria-expanded="${open}">
+        <span class="rk">${i + 1}</span>
+        <span><span class="t">${esc(j.title)}</span><span class="sub"><span class="badge ${m.demand}">${DL[m.demand]}</span><span class="pay">${m.ph_senior_monthly_php[0] ? php(m.ph_senior_monthly_php[0]) + '–' : 'up to '}${php(m.ph_senior_monthly_php[1])}${m.destination ? ' · ' + esc(m.destination) : ''}</span></span></span>
+        <span class="ft">${pct(r.fit)}%<small>fit</small></span>
+      </button>
+      ${open ? `<div class="det">
+        <p class="mute">${esc(j.summary)}</p>
+        <p><b>Why:</b> ${esc(whyText(r))}</p>${gaps}${fr}${yrs}
+        ${isTech() ? `<div class="kv"><span>Global median<b>${usd(m.global_median_usd)}/yr</b></span><span>PH openings<b>${PRES[m.ph_market_presence]}</b></span><span>Remote<b>${pct(m.remote_friendliness)}%</b></span><span>Pay data<b>${esc(m.pay_confidence)}</b></span></div>`
+          : `<div class="kv"><span>Where<b>${esc(m.destination || 'Philippines')}</b></span><span>Openings<b>${PRES[m.ph_market_presence]}</b></span><span>In Bicol / provinces<b>${m.abroad_only ? 'n/a' : PRES[m.bicol_presence]}</b></span><span>Pay data<b>${esc(m.pay_confidence)}</b></span></div>`}
+        <div class="tags">${j.tags.filter(t => !['Hot', 'Growing', 'Stable', 'Cooling'].includes(t)).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+      </div>` : ''}
+    </li>`;
+  }).join('');
+  const prof = Object.keys(D.trait_model.dimensions).filter(d => ['skills', 'style'].includes(D.trait_model.dimensions[d].group))
+    .map(d => ({ d, u: st.est[d], c: st.conf[d] })).filter(x => x.c > 0.2).sort((a, b) => Math.abs(b.u - .5) - Math.abs(a.u - .5)).slice(0, 10)
+    .map(x => `<div class="prow"><span>${esc(lab(x.d))}</span><span class="bar"><i style="width:${pct(x.u)}%"></i></span></div>`).join('');
+  v.innerHTML = `<div class="narrow">
+    <div class="rhead"><h1>Your top 10</h1><span class="mute" style="font-size:13px">${S.answers.length} answers · ${conf}% confidence</span></div>
+    <p class="mute" style="margin:8px 0 0;font-size:15px">${esc(FD().name)} · ranked by trait fit, then by demand in the ${mkName} market. ${isTech() ? 'PH pay is monthly base for a senior hire.' : 'Pay is monthly: entry to experienced in the Philippines; abroad pay is gross, converted to pesos.'}</p>
+    ${res.issues.length ? `<div class="notice">Some answers pulled in opposite directions on ${[...new Set(res.issues.map(i => esc(low(i.dim))))].join(', ')}, so those traits are less certain.</div>` : ''}
+    <div class="fbar"><button class="chip ${sheetOpen || active.length ? 'on' : ''}" id="fbtn" aria-expanded="${sheetOpen}">Filters${active.length ? ' · ' + active.length : ''}</button>
+      ${active.map(([g, t]) => `<button class="chip x" data-rm="${esc(g)}" aria-label="Remove filter ${esc(t)}">${esc(t)} <span aria-hidden="true">✕</span></button>`).join('')}</div>
+    ${sheetOpen ? `<div class="panel sheet">${Object.entries(FGx).map(([g, opts]) => `<div class="fgroup"><span>${g}</span>${opts.map(o => `<button class="chip" data-g="${g}" data-v="${esc(o)}" aria-pressed="${filters[g] === o}">${esc(o)}</button>`).join('')}</div>`).join('')}</div>` : ''}
+    ${items ? `<div class="cols3 lhead"><span>#</span><span>Role · demand · ${isTech() ? 'PH senior pay/mo' : 'pay/mo'}</span><span>Fit</span></div><ol class="list">${items}</ol>
+      <p class="mute" style="font-size:13px;margin:10px 0 0">Tap a role to expand it.</p>`
+      : `<p>No roles match all selected filters.</p><button class="btn" id="clearF">Clear filters</button>`}
+    <div class="row" style="margin-top:18px"><button class="btn" id="copy">Copy list</button><button class="btn" id="redo">Retake quiz</button><a class="btn" href="#settings">Save code</a><button class="btn" id="sendBtn" aria-expanded="${sendOpen}">Send result to the creator</button><span class="mute" id="copied" aria-live="polite"></span></div>
+    ${sendOpen ? `<div class="panel sendbox" id="sendBox"><h3 style="margin:0">Send your result to the creator</h3>
+      <p style="margin:0;font-size:15px">Nothing is sent unless you do this. BestJob4U makes a message you send yourself (Messenger, Viber, email) to the person who shared it with you. It contains:</p>
+      <ul><li>your field and top 10</li><li>your answers in this field, as a code</li><li>a name, only if you add one</li></ul>
+      <label for="sendName" style="font-weight:600">Your name (optional)</label>
+      <input class="search" id="sendName" maxlength="40" placeholder="Leave blank to stay anonymous" value="${esc(sendName)}">
+      <div class="row">${navigator.share ? '<button class="btn primary" id="shareMsg">Share…</button>' : ''}<button class="btn ${navigator.share ? '' : 'primary'}" id="copyMsg">Copy message</button><span class="mute" id="sendMsg" aria-live="polite"></span></div></div>` : ''}
+    <details><summary>Your profile</summary><p class="mute" style="font-size:14px;margin:0 0 6px">Your strongest signals, 0 (left) to 100 (right).</p>${prof}</details>
+    ${res.excluded.length ? `<p class="mute" style="font-size:14px">${res.excluded.length} roles were removed by your dealbreakers${isTech() ? '' : ' or market choice'}.</p>` : ''}
+  </div>`;
+  document.querySelectorAll('.rowbtn').forEach(b => b.onclick = () => { const i = +b.dataset.i; openRow = openRow === i ? -1 : i; renderResults(); });
+  $('#fbtn').onclick = () => { sheetOpen = !sheetOpen; renderResults(); };
+  document.querySelectorAll('.chip[data-g]').forEach(c => c.onclick = () => { const g = c.dataset.g; if (filters[g] === c.dataset.v) delete filters[g]; else filters[g] = c.dataset.v; openRow = 0; renderResults(); });
+  document.querySelectorAll('.chip[data-rm]').forEach(c => c.onclick = () => { delete filters[c.dataset.rm]; openRow = 0; renderResults(); });
+  const cf = $('#clearF'); if (cf) cf.onclick = () => { filters = {}; renderResults(); };
+  $('#sendBtn').onclick = () => { sendOpen = !sendOpen; renderResults(); if (sendOpen) $('#sendBox').scrollIntoView({ block: 'nearest' }); };
+  if (sendOpen) {
+    $('#sendName').oninput = e => { sendName = e.target.value; };
+    const msg = () => { const code = 'BJ1' + encodeField(ROOT.field, S, QD); const nm = sendName.trim().replace(/[\r\n]/g, ' ');
+      return `My BestJob4U result (${FD().name}):\n` + res.top.slice(0, 3).map((r, i) => `#${i + 1} ${r.job.title}`).join('\n') + `\n${nm ? 'From: ' + nm + '\n' : ''}Result code: ${code}`; };
+    $('#copyMsg').onclick = async () => { try { await navigator.clipboard.writeText(msg()); $('#sendMsg').textContent = 'Copied. Paste it in a message to the creator.'; } catch { $('#sendMsg').textContent = 'Copy was blocked by the browser.'; } };
+    const sh = $('#shareMsg'); if (sh) sh.onclick = async () => { try { await navigator.share({ text: msg() }); $('#sendMsg').textContent = 'Shared.'; } catch (e) { if (e && e.name !== 'AbortError') $('#sendMsg').textContent = 'Sharing was blocked here. Use Copy message instead.'; } };
+  }
+  $('#redo').onclick = () => { S.answers = []; S.done = false; persist(); mode = 'run'; location.hash = '#quiz'; };
+  $('#copy').onclick = async () => {
+    const txt = 'BestJob4U (' + FD().name + '), my top 10\n' + res.top.map((r, i) => `${i + 1}. ${r.job.title} (fit ${pct(r.fit)}%, ${DL[r.job.market.demand]} demand)`).join('\n');
+    try { await navigator.clipboard.writeText(txt); $('#copied').textContent = 'Copied.'; } catch { $('#copied').textContent = 'Copy was blocked by the browser.'; }
+  };
+}
+
+/* ---------- about + roadmap ---------- */
+function renderStatic() {
+  const conf = c => D.jobs.filter(j => j.market.pay_confidence === c).length;
+  const nd = Object.keys(D.trait_model.dimensions).length;
+  const fieldsBlock = `<h2>Fields and degree names</h2><p>Philippine schools give similar programs different names. BestJob4U groups them into standard fields using UNESCO's ISCED-F 2013 field codes, so you pick your field once.</p>
+    <ul class="prose">${FIELDS.filter(f => !FIXED || f.id === FIXED).map(f => `<li><b>${esc(f.name)}</b> (${esc(f.isced)}): ${esc(f.aliases.join(', '))}.</li>`).join('')}<li>Coming later: ${esc(SOON.join(', '))}.</li></ul>`;
+  const algos = `<h2>Algorithms</h2>
+  <ul class="prose">
+    <li><b>Computerized Adaptive Testing (CAT) with an IRT-style estimate.</b> Each answer is evidence on one or more traits; each trait is a precision-weighted average whose confidence grows with evidence.</li>
+    <li><b>Expected information gain.</b> The rule behind 20-questions games and ID3 decision trees: ask what most reduces uncertainty about which role fits.</li>
+    <li><b>Bayesian posterior over roles.</b> A softmax of role scores gives the probabilities the question picker uses.</li>
+    <li><b>Multi-criteria weighting (AHP-style).</b> Your priorities for pay, demand, ${isTech() ? 'remote work, PH openings' : 'work from home, openings near home'} and stability add to built-in market weights.</li>
+    <li><b>Maximal Marginal Relevance (MMR).</b> Keeps slots 4–10 from being near-copies.</li>
+    <li><b>Consistency checks.</b> Paired, reverse-worded statements flag contradictions and lower confidence.</li>
+  </ul>
+  <h2>Psychology and career frameworks</h2>
+  <ul class="prose">
+    <li><b>Holland RIASEC</b>, the interest model behind O*NET's Interest Profiler.</li>
+    <li><b>Schein's Career Anchors</b>, measured with forced choices to reduce picking what sounds good.</li>
+    <li><b>O*NET Work Values</b> (Theory of Work Adjustment): recognition and relationships.</li>
+    ${isTech() ? '<li><b>SFIA 9 levels of responsibility</b>, for each role\'s minimum experience.</li>' : ''}
+    <li>Not used: MBTI, because its results are not stable on retest.</li>
+  </ul>`;
+  const honesty = isTech() ? `<li>PH pay is monthly base for a senior hire (about 6–10 years) in Metro Manila. ${conf('sourced')} roles use a role-specific source figure, ${conf('anchored')} are derived from similar sourced roles, and ${conf('estimated')} are estimates; each result says which.</li>
+    <li>Trait and remote scores are analyst ratings informed by the sources below, not measured data.</li>
+    <li>Simulation check: when each role's own profile takes the quiz with noise, that role lands in the top 10 about 96% of the time.</li>
+    <li>Families: ${Object.entries(D.families).map(([k, f]) => `${esc(f)} (${D.jobs.filter(j => j.family_code === k).length})`).join(', ')}.</li>`
+    : `<li>Philippine pay is monthly, from entry level to experienced. ${conf('sourced')} roles use job postings or salary surveys, ${conf('anchored')} use government salary grades or close comparisons, and ${conf('estimated')} are estimates (mostly own-business roles); each result says which.</li>
+    <li>Abroad roles (${D.jobs.filter(j => j.market.abroad_only).length}) show gross pay converted to pesos at approximate November 2026 rates. Because living costs abroad are high, abroad pay counts at 60% when ranking.</li>
+    <li>"Philippines only" removes abroad roles; "Abroad is the goal" lowers home-based ones. Requirements (visa tests, language, licenses, civil service eligibility) are shown on each result.</li>
+    <li>Trait scores are analyst ratings informed by the sources below, not measured data.</li>
+    <li>Simulation check: when each role's own profile takes the quiz with noise, that role lands in the top 10 in every run and first in about 99%. With fewer, more distinct roles than tech, this field is easier to separate.</li>`;
+  $('#v-about').innerHTML = `<div class="narrow" style="max-width:860px">
+  <h1>How BestJob4U works</h1>
+  <p>BestJob4U builds a profile from your answers, compares it with a profile of each of ${D.jobs.length} ${isTech() ? 'tech' : esc(FD().name)} roles, and ranks the closest fits by how much the market wants them right now. You are viewing the <b>${esc(FD().name)}</b> field.</p>
+  <div class="cards">
+    <div class="panel"><h3>1. Roles and market data</h3><p>${isTech() ? `${D.jobs.length} roles in ${Object.keys(D.families).length} families, from O*NET, BLS, roadmap.sh and 2026 salary guides and job boards. Each carries PH senior pay, global and US medians, demand trend, a remote score and PH market presence.`
+      : `${D.jobs.length} roles, including ${D.jobs.filter(j => j.market.abroad_only).length} routes abroad, from 2026 job boards, salary surveys, government salary grades and official visa programs. Each carries pay, demand, openings in the Philippines and in Bicol, and requirements.`}</p></div>
+    <div class="panel"><h3>2. Trait profiles</h3><p>Each role is scored 0–1 on ${nd} traits: skills, work style, Schein career anchors, O*NET work values and Holland RIASEC interests.</p></div>
+    <div class="panel"><h3>3. Adaptive questions</h3><p>${QD.questions.length} questions in the bank. After the setup screens, each next question is the one expected to best separate your current top candidates. No ranking is shown mid-quiz, to avoid anchoring your answers.</p></div>
+    <div class="panel"><h3>4. Realistic ranking</h3><p>Roles within a narrow band of your best fit form a shortlist; inside it, current demand weighs heavily. Your top 3 are the 3 best scores; slots 4–10 add variety.</p></div>
+  </div>
+  ${fieldsBlock}${algos}
+  <h2>Data honesty</h2><ul class="prose">${honesty}</ul>
+  <h2>Sources (${esc(FD().name)})</h2>
+  <ul class="prose">${Object.values(D.sources).map(s => `<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join('')}</ul></div>`;
+  $('#v-roadmap').innerHTML = `<div class="narrow" style="max-width:860px">
+  <h1>Roadmap: future improvements</h1>
+  <p>Planned next steps, roughly in order of value.</p>
+  <div class="cards">
+    <div class="panel"><div class="lead">Next</div><h3>Learned weights</h3><p>Today each role's trait weights are hand-set from O*NET, SFIA, roadmap.sh and job postings: an expert system, effectively one explainable linear layer. With opt-in data from people who take the quiz (answers, the role they took, and their satisfaction 6–12 months later), the weights could be fitted instead: logistic regression or factorization first, a small neural network once there is enough data. Question parameters could be calibrated the same way, as in real IRT.</p></div>
+    <div class="panel"><div class="lead">Next</div><h3>Cross-field roles</h3><p>Pick more than one field and get roles that sit between them, such as travel-tech, hospitality systems, agritech product or farm tourism. Today one field is active at a time.</p></div>
+    <div class="panel"><div class="lead">Next</div><h3>More fields and any country</h3><p>Fields done: Computing & IT, Tourism & Hospitality, Agribusiness & Entrepreneurship. Next: ${esc(SOON.join(', '))}. Add a country selector so pay, demand and openings are shown for the market you choose, starting with Japan, Singapore, Australia, the US and the Gulf.</p></div>
+    <div class="panel"><h3>Live market feed</h3><p>Refresh demand and pay monthly from current job postings instead of a fixed November 2026 snapshot.</p></div>
+    <div class="panel"><h3>Skills from a CV</h3><p>Read an uploaded CV to pre-fill skill traits and measure the real distance to each role, so “skills to build” becomes a concrete gap list.</p></div>
+    <div class="panel"><h3>Transition plans</h3><p>For each top role: certifications, visa steps, projects and a 90-day plan tied to the specific gaps found.</p></div>
+    <div class="panel"><h3>Compare and history</h3><p>Compare two roles side by side, and keep past results to see how your answers drift over time.</p></div>
+  </div></div>`;
+}
+
+/* ---------- boot ---------- */
+async function boot() {
+  const loc = migrate(loadLocal()); if (loc) ROOT = loc;
+  if (FIXED) { ROOT.field = FIXED; }
+  try {
+    const c = await loadField(ROOT.field || 'computing'); D = c.D; QD = c.QD; E = c.E;
+  } catch (e) { $('#v-quiz').innerHTML = '<h1>Could not load data</h1><p>Please reload the page.</p>'; return; }
+  if (ROOT.field) { S = ROOT.byField[ROOT.field] || slot(); ROOT.byField[ROOT.field] = S; }
+  // The quiz runs on the first visit only; after that the app opens on the results (Retake quiz is on that page).
+  if (S.done && S.answers.length && (!location.hash || location.hash === '#quiz')) history.replaceState(null, '', '#results');
+  renderStatic();
+  if (DASH) { document.querySelector('nav').innerHTML = ''; document.title = 'BestJob4U Data'; if (cur() !== 'dashboard') location.hash = '#dashboard'; connectOwner(); }
+  route();
+}
+boot();
+}
+</script>
+</body>
+</html>
