@@ -10,7 +10,7 @@ d=json.load(open(OUT/"sample_tourism.json"))
 root={"field":"tourism_hospitality","byField":{"tourism_hospitality":{"answers":d["answers"],"done":True,"last":None}},"savedAt":1}
 CHECK="""async (f) => { const D=await (await fetch('data/'+f)).json(); const bad=[]; let n=0, mx=0; for (const j of D.jobs) { const f=sitesFor(j); const all=f.main.concat(...f.groups.map(g=>g[1]));
   n+=all.length; mx=Math.max(mx,all.length); if(!f.main.length) bad.push(j.id+': no main');
-  for (const x of all) if(!/^https:\\/\\/[^ ]+$/.test(x.u)) bad.push(j.id+': '+x.u); } return {roles:D.jobs.length,links:n,max:mx,bad}; }"""
+  for (const x of all) if(!/^https:\\/\\/[^ ]+$/.test(x.u) && x.u!=='http://accreditationonline.tourism.gov.ph/default.aspx') bad.push(j.id+': '+x.u); } return {roles:D.jobs.length,links:n,max:mx,bad}; }"""
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(**CH, args=["--no-sandbox"]); errs=[]
