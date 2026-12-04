@@ -1,1 +1,51 @@
-{"v": 3, "createdOnFiles": {"v": 1, "at": "2026-11-26T17:55:00Z"}, "title": "BestJob4U v2 mocks", "launch": {"view": "canvas", "page": "versions"}, "pages": [{"id": "v2", "name": "v2 layout"}, {"id": "fields", "name": "Fields & settings"}, {"id": "versions", "name": "Dedicated versions"}], "boards": {"Main.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "Quiz \u2014 no readout", "page": "v2"}, "Start.dc.html": {"x": 470, "y": 0, "w": 390, "h": 900, "title": "Resume saved quiz", "page": "v2"}, "Results.dc.html": {"x": 940, "y": 0, "w": 390, "h": 1440, "title": "Results \u2014 top 10 list", "page": "v2"}, "FieldPick.dc.html": {"x": 0, "y": 0, "w": 390, "h": 1000, "title": "First load \u2014 pick field", "page": "fields"}, "Settings.dc.html": {"x": 470, "y": 0, "w": 390, "h": 1060, "title": "Settings", "page": "fields"}, "StartFields.dc.html": {"x": 940, "y": 0, "w": 390, "h": 844, "title": "Start \u2014 field chip", "page": "fields"}, "ResultsFields.dc.html": {"x": 1410, "y": 0, "w": 390, "h": 1060, "title": "Results \u2014 one field", "page": "fields"}, "VerA.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "A \u2014 field name in header", "page": "versions"}, "VerB.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "B \u2014 own color per version (Tourism teal, Agri green, Tech orange)", "page": "versions"}, "VerC.dc.html": {"x": 940, "y": 0, "w": 390, "h": 844, "title": "C \u2014 same header, field banner on start", "page": "versions"}}, "order": ["Main.dc.html", "Start.dc.html", "Results.dc.html", "FieldPick.dc.html", "Settings.dc.html", "StartFields.dc.html", "ResultsFields.dc.html", "VerA.dc.html", "VerB.dc.html", "VerC.dc.html"], "notes": {}, "designSystems": []}
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-26T17:55:00Z"
+ },
+ "title": "BestJob4U v2 mocks",
+ "launch": {
+  "view": "canvas",
+  "page": "versions"
+ },
+ "pages": [
+  {
+   "id": "versions",
+   "name": "Dedicated versions"
+  }
+ ],
+ "boards": {
+  "VerA.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A \u2014 field name in header",
+   "page": "versions"
+  },
+  "VerB.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "B \u2014 own color per version (Tourism teal, Agri green, Tech orange)",
+   "page": "versions"
+  },
+  "VerC.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "C \u2014 same header, field banner on start",
+   "page": "versions"
+  }
+ },
+ "order": [
+  "VerA.dc.html",
+  "VerB.dc.html",
+  "VerC.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

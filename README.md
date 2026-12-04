@@ -19,7 +19,7 @@ tools/build_versions.py         builds dist/<app>/ for all five apps from src/ +
 tools/simulate*.js              accuracy simulations
 tools/test_*.py                 Playwright browser tests (serve dist/)
 dist/<app>/                     exactly what gets published to each artifact
-mocks/                          design canvas boards and option images
+mocks/                          latest design mocks (dedicated-version start screens A/B/C; B chosen)
 docs/STATUS.md                  status, decisions, publish log
 docs/ROADMAP.md                 future work
 ```
