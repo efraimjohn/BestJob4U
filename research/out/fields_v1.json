@@ -1,0 +1,2888 @@
+{
+ "version": "fields-v1-research-2026-11-27",
+ "fields": {
+  "computing": {
+   "name": "Computing & IT",
+   "isced": "06 Information and Communication Technologies",
+   "aliases": [
+    "BS Computer Science",
+    "BS Information Technology",
+    "BS Information Systems",
+    "BS Entertainment & Multimedia Computing",
+    "BS Data Science"
+   ],
+   "status": "live"
+  },
+  "tourism_hospitality": {
+   "name": "Tourism & Hospitality",
+   "isced": "1015 Travel, tourism and leisure · 1013 Hotel, restaurants and catering",
+   "aliases": [
+    "BS Tourism Management (BSTM)",
+    "BS Tourism",
+    "BS Travel Management",
+    "BS Hospitality Management (BSHM)",
+    "BS Hotel & Restaurant Management (BSHRM)",
+    "BS Hospitality & Tourism Management"
+   ],
+   "status": "research"
+  },
+  "agribusiness": {
+   "name": "Agribusiness & Entrepreneurship",
+   "isced": "0413 Management and administration · 081 Agriculture (interdisciplinary)",
+   "aliases": [
+    "BS Entrepreneurship – Agribusiness Track",
+    "BS Agribusiness",
+    "BS Agribusiness Management",
+    "BS Agribusiness Management & Entrepreneurship",
+    "BS Agriculture major in Agribusiness"
+   ],
+   "status": "research"
+  }
+ },
+ "future_fields": [
+  "Agriculture & Fisheries (BS Agriculture, BS Fisheries: licensed agriculturist, aquaculturist roles)",
+  "Business & Entrepreneurship (BS Entrepreneurship general track, BSBA)"
+ ],
+ "sources": {
+  "js_tour": {
+   "title": "JobStreet PH — Tourism management / tourism graduate jobs, Nov 2026",
+   "url": "https://ph.jobstreet.com/tourism-management-jobs"
+  },
+  "js_tourgrad": {
+   "title": "JobStreet PH — Tourism graduate jobs (travel sales ₱32–40k BGC; travel admin ₱50–70k Clark)",
+   "url": "https://ph.jobstreet.com/tourism+graduate-jobs"
+  },
+  "cruiseglobe": {
+   "title": "The Cruise Globe — Remote Travel (Cruise) Sales Support, ₱70k/mo, Jun 2026",
+   "url": "https://apply.workable.com/the-cruise-globe/jobs/view/AE72605F1D.md"
+  },
+  "payscale_tc": {
+   "title": "PayScale PH — Travel Consultant (median ₱300k/yr), 2026",
+   "url": "https://www.payscale.com/research/PH/Job=Travel_Consultant/Salary"
+  },
+  "fa_pay": {
+   "title": "PH flight attendant pay guides 2026 (₱26–80k; junior ₱26–35k, purser ₱55–75k)",
+   "url": "https://phsalarygrade.com/flight-attendant-salary-philippines/"
+  },
+  "gd_ceb": {
+   "title": "Glassdoor — Cebu Pacific salaries (cabin crew, passenger service agent ₱14–17k)",
+   "url": "https://www.glassdoor.ca/Salary/Cebu-Pacific-Philippines-Salaries-EI_IE398568.0,12_IL.13,24_IN204.htm"
+  },
+  "event_pay": {
+   "title": "Indeed PH (event planner avg ₱22k/mo) and PayScale PH (event coordinator) 2026",
+   "url": "https://ph.indeed.com/salaries/event-planner-Salaries"
+  },
+  "dot_too": {
+   "title": "DOT / LGU postings — Tourism Operations Officer I SG 11 ₱31,705; TOO II SG 15",
+   "url": "https://philippinego.com/4833/"
+  },
+  "sg2026": {
+   "title": "2026 Salary Grade table (EO 64 3rd tranche, DBM NBC 601): SG 11 ₱31,705; SG 15 ₱42,178",
+   "url": "https://sweldoph.com/guides/salary-grade-table-2026"
+  },
+  "cruise_pay": {
+   "title": "allcruisejobs.com — Guest services $1,700–3,250/mo; Guest Services Manager $3,125–6,000 (2026)",
+   "url": "https://www.allcruisejobs.com/i54556/receptionist-guest-service-associate-onboard-cruise-ship/"
+  },
+  "ssw_acc": {
+   "title": "Japan SSW Accommodation — typical year-1 base ¥180k–230k/mo (2026 guide); MLIT quota 23,000",
+   "url": "https://treeglobalpartners.com/en/articles/ssw-accommodation-salary-japan/"
+  },
+  "rcg_csr": {
+   "title": "JobStreet — Royal Caribbean Group CSR estimate ₱18–25k/mo (2026)",
+   "url": "https://ph.jobstreet.com/companies/royal-caribbean-international-168553645291409/salaries/customer-service-representative-csr"
+  },
+  "gulf": {
+   "title": "Gulf hospitality hiring for Filipinos (DMW-accredited agency listings; Dubai CS AED 3,250–5,100)",
+   "url": "https://wise.com/ph/blog/dubai-jobs-for-filipinos"
+  },
+  "chef": {
+   "title": "Indeed PH — hotel/resort chef postings (e.g. ₱60–80k executive chef, Subic)",
+   "url": "https://ph.indeed.com/Chef-Cruise-jobs"
+  },
+  "mt_fnb": {
+   "title": "Indeed PH — F&B management trainee for tourism/HRM grads ₱20–25k",
+   "url": "https://ph.indeed.com/q-fresh-graduates-tourism-jobs.html"
+  },
+  "tracer": {
+   "title": "Tracer study, BSHM/BSTM grads (MinSU) — many contractual, entry ₱10–15k",
+   "url": "https://rsisinternational.org/journals/ijriss/articles/graduate-employability-and-career-pathways-a-tracer-study-of-hospitality-and-tourism-management-graduates-in-the-philippines-2015-2021/"
+  },
+  "dot_jobs": {
+   "title": "PSA/DOT: tourism 8.1% of GDP, 7.70M jobs (2025)",
+   "url": "https://tribune.net.ph/2026/09/27/dot-shifts-tourism-focus-to-investment-jobs"
+  },
+  "bicol_tour": {
+   "title": "DOT Bicol arrivals 2025 (CamSur top; Donsol whale sharks 255k) and Gubat surfing",
+   "url": "https://newsinfo.inquirer.net/?p=2170048"
+  },
+  "js_agri": {
+   "title": "JobStreet PH — Agribusiness jobs Nov 2026 (sales rep ₱25–35k; Sr. sales/BD ₱120–130k; agriculturist ₱25–30k)",
+   "url": "https://ph.jobstreet.com/agribusiness-jobs/in-Philippines"
+  },
+  "js_agjobs": {
+   "title": "JobStreet PH — Agricultural jobs (farm operations manager ₱65–75k)",
+   "url": "https://ph.jobstreet.com/agricultural-jobs"
+  },
+  "farm_mgr": {
+   "title": "Indeed PH — Farm manager avg ₱36.6k/mo; postings ₱40–60k, ₱83–92k, poultry complex ₱200–250k",
+   "url": "https://ph.indeed.com/career/farm-manager/salaries"
+  },
+  "food_qa": {
+   "title": "JobStreet — Food QA officer estimates ₱15–22k; Head of QA ₱75–85k (2026)",
+   "url": "https://ph.jobstreet.com/companies/multi-m-food-168542849425937/salaries/quality-assurance-officer"
+  },
+  "loan": {
+   "title": "JobStreet / BDO Network Bank / PayScale — rural bank loan associate ₱12–15k; account officer roles",
+   "url": "https://ph.jobstreet.com/companies/rural-bank-of-angeles-inc-168542448069205/salaries/loan-associate"
+  },
+  "dti": {
+   "title": "DTI CSC postings 2026 — Trade-Industry Development Specialist SG 15 ₱42,178",
+   "url": "https://psu.palawan.edu.ph/wp-content/uploads/hiring/2026/OtherAgencies/DEPARTMENT_OF_TRADE_AND_INDUSTRY-TRADE-INDUSTRY_DEVELOPMENT_SPECIALIST.pdf"
+  },
+  "ched_entrep": {
+   "title": "CHED CMO 18 s.2017 — BS Entrepreneurship: set up own business or work where entrepreneurial skills are needed",
+   "url": "https://www.scribd.com/document/391662814/CMO-18-s-2017"
+  },
+  "xu_agri": {
+   "title": "Xavier University — where agribusiness grads go (Del Monte, Nestlé, Bounty Fresh, DA, DAR, PCIC, DTI, banks)",
+   "url": "https://www.xu.edu.ph/cm/2-uncategorised/231-agri-academicprograms"
+  },
+  "bicol_agri": {
+   "title": "DA Bicol / PhilFIDA — pili (Sorsogon enterprise in Gubat), coconut coir, abaca rehab after Uwan",
+   "url": "https://bicol.da.gov.ph/?p=12913"
+  },
+  "abaca": {
+   "title": "DA-PhilFIDA/DOLE abaca rescue plan, Nov 2025 — Bicol ~1/3 of PH abaca",
+   "url": "https://www.da.gov.ph/da-philfida-dole-launch-rapid-rescue-plan-for-bicols-uwan-shattered-abaca-industry/"
+  },
+  "paylab_guide": {
+   "title": "Paylab PH — Travel guide: 80% earn ₱19,557–55,275/mo (2026)",
+   "url": "https://www.paylab.com/ph/salaryinfo/tourism-gastronomy-hotel-business/travel-guide"
+  },
+  "gro": {
+   "title": "JobStreet / Indeed PH — guest services associate ₱16–20k (Pearl Garden); guest experience officer ₱30–35k (Royal Oak)",
+   "url": "https://en-ph.whatjobs.com/jobs/guest-relations-manager"
+  },
+  "hotel_sales": {
+   "title": "JobStreet PH — hotel sales manager ₱30–40k (Lake Hotel Tagaytay), ₱40–60k (Viventis), ₱60–70k (APX); SalaryExpert avg ₱610k/yr",
+   "url": "https://ph.jobstreet.com/companies/apx-hotels-apartments-168553555498381/salaries/sales-manager"
+  },
+  "revenue": {
+   "title": "Indeed PH — I'M Hotel revenue manager ₱40–75k; remote US cluster revenue manager $1,300–1,500/mo (2026)",
+   "url": "https://ph.indeed.com/cmp/I'm-Hotel/salaries"
+  },
+  "hk": {
+   "title": "Paylab PH — housekeeping supervisor 80% earn ₱25.7–52.3k; Indeed I'M Hotel ₱30.6k; executive housekeeper ₱53–68k (Camp Netanya)",
+   "url": "https://www.paylab.com/ph/salaryinfo/service-industries/housekeeping-supervisor?lang=en"
+  },
+  "hotel_mgr": {
+   "title": "Paylab PH hotel manager 80% ₱23–95k; JobStreet ₱45–50k (Dahilayan, Jipang), ₱65–85k listing, GM ₱110–150k (Hospitality Innovators)",
+   "url": "https://www.paylab.com/ph/salaryinfo/management/hotel-manager"
+  },
+  "jsc_hosp": {
+   "title": "JobStreet career advice — top hospitality jobs: hotel manager avg ₱33k, events manager ₱58k, restaurant GM ₱31k",
+   "url": "https://ph.jobstreet.com/career-advice/article/top-hospitality-management-jobs"
+  },
+  "duty": {
+   "title": "JobStreet / Indeed PH — duty manager ₱25–30k (Red Planet), ₱43.6k (I'M Hotel); front office manager listing ₱35–45k",
+   "url": "https://ph.jobstreet.com/companies/red-planet-philippines-services-corporation-168557719969132/salaries/duty-manager"
+  },
+  "fnb_mgr": {
+   "title": "JobStreet PH — F&B manager ₱35–45k (Amorita); Taguig Japanese fine-dining manager ₱35–40k; ops manager ₱40–48k (Roxaco)",
+   "url": "https://ph.jobstreet.com/hotel-manager-jobs/in-Rizal-Baras-Rizal"
+  },
+  "concierge": {
+   "title": "Indeed PH — Concierge avg ₱18,736/mo (246 salaries, Oct 2026); Manila ₱27.2k; VCDC ₱20–25k",
+   "url": "https://ph.indeed.com/career/concierge/salaries"
+  },
+  "okada": {
+   "title": "JobStreet PH — Okada Manila host estimate ₱54–66k/mo; Solaire/Okada/Newport host and guest-service postings (2026)",
+   "url": "https://ph.jobstreet.com/Okada-Manila-jobs"
+  },
+  "mkt_hotel": {
+   "title": "JobStreet PH — resort marketing specialist ₱20–28k (Dahilayan); hotel marketing officer ₱20–25k (Mezzo)",
+   "url": "https://ph.jobstreet.com/companies/dahilayan-forest-park-resort-175679162484214/salaries/marketing-specialist"
+  },
+  "instr": {
+   "title": "Inquirer (2026) — SUC Instructor I is SG 12, ~₱34k/mo, needs a master's; Indeed PH instructor avg ₱21.6k, senior ₱33.8k",
+   "url": "https://opinion.inquirer.net/194932/standing-with-teachers-include-faculty-in-state-universities-and-colleges"
+  },
+  "procure": {
+   "title": "PayScale PH procurement officer median ₱420k/yr; JobStreet purchasing officer ₱35–45k, procurement lead ₱50–60k; Indeed purchasing coordinator ₱23k (Taguig ₱28.5k)",
+   "url": "https://www.payscale.com/research/PH/Job=Procurement_Officer/Salary"
+  },
+  "cda": {
+   "title": "CDA job vacancies 2025–26 — Cooperatives Development Specialist I/II postings nationwide",
+   "url": "https://cda.gov.ph/job-vacancies/page/11/"
+  },
+  "dar_sg": {
+   "title": "DAR salary grades 2026 — Agrarian Reform Program Officer I SG 11; DAR requested 96 new ARPO I posts (PNA)",
+   "url": "https://philippinego.com/62165/"
+  },
+  "ps_prod": {
+   "title": "PayScale PH 2026 — production supervisor: entry ₱204k/yr, mid ₱356k, experienced ₱501k",
+   "url": "https://www.payscale.com/research/PH/Job=Production_Supervisor/Salary/66d9a845/Experienced"
+  },
+  "agrivet": {
+   "title": "Breeders Agrivet Supplies store ops supervisor posting (₱12k+); JobStreet store supervisor ₱18–23k, store manager ₱24–30k",
+   "url": "https://ph.joboko.com/job-store-operations-supervisor-xvi132967"
+  },
+  "ngo_po": {
+   "title": "JobStreet / NGO postings 2026 — project officer ₱24–27k (PBSP), ₱25–28k (PH Red Cross), ₱35–40k (Forest Foundation); DSWD PDO II SG 15 ₱42,178",
+   "url": "https://www.forestfoundation.ph/?p=15114"
+  },
+  "care_lo": {
+   "title": "CARE Philippines — Livelihood Officer, Coco RISE / Coco LIFT (agri/agribusiness grads, farmer field & business schools), 2026",
+   "url": "https://care-philippines.org/wp-content/uploads/2026/03/JD_LO.pdf"
+  },
+  "bdo_pay": {
+   "title": "JobStreet / Indeed / PayScale PH — business development officer ₱25–30k (MFC Bistro Foods), ₱33–45k; franchise dev manager ₱35–40k; PayScale median ₱406k/yr",
+   "url": "https://www.payscale.com/research/PH/Job=Business_Development_Officer/Salary/fe3f6ad4/Manila"
+  },
+  "impex": {
+   "title": "JobStreet PH — import/export officer ₱19–24k; export shipment coordinator ₱25–32k; RFM / Aboitiz Foods / Universal Harvester export roles (2026)",
+   "url": "https://ph.jobstreet.com/export-documentation-jobs/in-Angono-Rizal"
+  },
+  "ssw_agri": {
+   "title": "TreeGlobalPartners SSW salary comparison 2026 — agriculture ¥170k–220k/mo base",
+   "url": "https://treeglobalpartners.com/tl/articles/ssw-salary-comparison/"
+  },
+  "dispatch": {
+   "title": "Indeed / JobStreet / PayScale PH — flight dispatcher ₱37.6k (Jetex), senior flight dispatch officer ₱45–50k; PayScale avg ₱492k/yr (2026)",
+   "url": "https://www.payscale.com/research/PH/Job=Flight_Dispatcher/Salary"
+  },
+  "crewsched": {
+   "title": "Indeed PH — aviation scheduler avg ₱27.1k (AirClass, 28 salaries); ERI crew scheduler ₱244–392k/yr",
+   "url": "https://ph.indeed.com/cmp/Airclass/salaries/Scheduler"
+  },
+  "ramp": {
+   "title": "WhatJobs / AirAsia PH — ramp agent ₱104–131k and ₱180–360k/yr; MacroAsia / PAGSS ramp and cargo agents",
+   "url": "https://en-ph.whatjobs.com/jobs/baggage-handler"
+  },
+  "ceb_rm": {
+   "title": "Cebu Pacific — revenue management specialist ~₱24–39k/mo (Prosple); cargo revenue & pricing analyst ₱400–600k/yr (2026)",
+   "url": "https://www.jobleads.com/ph/job/cargo-revenue-strategy-pricing-analyst--pasay--e50a34e5e2832768e6b5b319b0dfe7b1c"
+  },
+  "cargo_air": {
+   "title": "Cathay Pacific — Cargo Services Officer, Manila (ramp, freighter loading, cargo office liaison)",
+   "url": "https://careers.cathaypacific.com/en/careers/jobs/philippines/cargo-services-officer-29005"
+  },
+  "air_wfh": {
+   "title": "Indeed PH — Airline Sales Support (work from home) ₱30–32k/mo, 2026",
+   "url": "https://ph.indeed.com/Philippine-Airlines-jobs"
+  },
+  "ssw_avi": {
+   "title": "ABBA job orders — Japan aviation ground handling: ¥185,000/mo (N4) and ¥202,500/mo (ANA subsidiary, N2), no placement fee",
+   "url": "https://applicant.abba.ph/apply/TUQThenVdw/Aviation-Ground-Handling-Staff"
+  },
+  "cruise_pay2": {
+   "title": "MoneyTalksNews / SOEG 2026 — cabin steward $1.8–4k, waiter & bartender $1.5–4k incl. tips; spa up to $3k; assistant waiter $600–1,200",
+   "url": "https://www.moneytalksnews.com/how-much-do-cruise-ship-crew-make-heres-the-range-and-why-it-varies/"
+  },
+  "cruise_depts": {
+   "title": "allcruisejobs.com — department listings: casino dealers/cashiers, shore excursions, spa, retail, youth staff (2026)",
+   "url": "https://www.allcruisejobs.com/browse"
+  },
+  "spa": {
+   "title": "JobStreet / Indeed PH — massage therapist ₱14–16k (Sands of Triboa), up to ₱30k with commission (Bioessence); WorldSalaries spa manager ₱28–99k (avg ₱62k)",
+   "url": "https://worldsalaries.com/average-spa-manager-salary-in-philippines/"
+  },
+  "ek": {
+   "title": "JobStreet — Enchanted Kingdom marketing officer ₱23–28k; EK ~2M visitors/yr (Inquirer 2025)",
+   "url": "https://ph.jobstreet.com/companies/enchanted-kingdom-168555727775578/salaries/marketing-officer"
+  },
+  "visa": {
+   "title": "JobStreet PH — visa processor/consultant ₱18–40k; AEP/9G visa specialist ₱40–50k; seafarer documentation ₱24–30k; Fragomen immigration consultant (2026)",
+   "url": "https://ph.jobstreet.com/visa-processing-jobs/in-Tanay-Rizal/full-time"
+  },
+  "agoda": {
+   "title": "Agoda careers — Partner Executive, Account Manager, Area Manager (Makati), managing PH hotel and homes partners (2026)",
+   "url": "https://job-boards.greenhouse.io/agoda/jobs/7028872"
+  },
+  "ca_fss": {
+   "title": "Canada Job Bank LMIA postings 2026 — food service supervisor CAD $17–38/hr; hotel kitchen supervisor $20.50–24/hr",
+   "url": "https://www.jobbank.gc.ca/jobsearch/jobposting/49165372"
+  },
+  "nz_dairy": {
+   "title": "Federated Farmers–Rabobank 2026 — dairy farm assistant avg NZD $63,359; NZ Farm Source AEWV listings $25–30/hr, $65–76k/yr",
+   "url": "https://www.nzherald.co.nz/the-country/news/farm-work-pay-rising-offering-young-people-a-quicker-path-to-higher-wages-report/UAP4ZJIY3ZD7FI3KVX57QY3WMQ/"
+  },
+  "nz_aewv": {
+   "title": "Immigration NZ — AEWV wage rules; median wage NZD $35/hr from 9 Mar 2026",
+   "url": "https://www.immigration.govt.nz/about-us/news-centre/new-occupations-recognised-under-the-national-occupation-list-and-annual-median-wage-increase"
+  },
+  "au_farm": {
+   "title": "Indeed AU — visa-sponsored farm work (vegetable farm AUD $27–34/hr), meat processing 482/MILA sponsorship (JBS, Minerva), 2026",
+   "url": "https://au.indeed.com/Visa-Sponsorship,-Farm-jobs"
+  },
+  "ca_agri": {
+   "title": "ESDC — agricultural stream wages as of 1 Jan 2026 (labourer ~CAD $16–18.34/hr; livestock specialist up to $19.42); 2,355 Filipino agri TFWs in 2025",
+   "url": "https://www.canada.ca/en/employment-social-development/services/foreign-workers/agricultural/agricultural-wages.html"
+  },
+  "korea_eps": {
+   "title": "DMW / Philstar — Korea 2026 minimum wage KRW 10,320/hr applies to EPS workers (farming, livestock, fishing); 25,606 Filipino EPS earners",
+   "url": "https://theglobalfilipinomagazine.com/?p=60460"
+  },
+  "ssw_foodmfg": {
+   "title": "TreeGlobalPartners 2026 — Japan SSW food & beverage manufacturing base ¥180–260k/mo; food-service SSW intake suspended since 13 Apr 2026",
+   "url": "https://treeglobalpartners.com/en/articles/ssw-food-manufacturing-salary-japan/"
+  },
+  "contract_grow": {
+   "title": "JobStreet / San Miguel / Bounty — poultry farm lead ₱30–40k (GAMA); animal production specialist for contract-growing farms (SMFI)",
+   "url": "https://ph.jobstreet.com/poultry-jobs"
+  },
+  "coldchain": {
+   "title": "JobStreet PH — warehouse supervisor ₱20–25k (Vifel cold storage), ₱23–28k (Philfoods); head of supply chain ₱60–80k",
+   "url": "https://ph.jobstreet.com/companies/vifel-iceplant-and-cold-storage-inc-168557301219798/salaries/warehouse-supervisor"
+  },
+  "scm_sup": {
+   "title": "PayScale PH 2026 — supply chain supervisor median ₱396k/yr (₱335–590k)",
+   "url": "https://www.payscale.com/research/PH/Job=Supply_Chain_Supervisor/Salary"
+  },
+  "produce": {
+   "title": "WhatJobs / JobStreet — Landers produce clerk ₱180–240k/yr; fresh supervisor and produce receiving lead postings",
+   "url": "https://en-ph.whatjobs.com/jobs/produce-assistant"
+  },
+  "lbp": {
+   "title": "LANDBANK careers — customer associate PG 4 ₱20,754; LBP Leasing account officer PG 20; AGRISENSO farm lending program",
+   "url": "https://landbank.com/careers/customer-associate-north-luzon-branches-group"
+  },
+  "mayani": {
+   "title": "MAYANI agritech (San Juan) — Farmer Engagement Lead, Business Development Officer, Account Management Officer postings",
+   "url": "https://builtin.com/company/mayani/jobs"
+  },
+  "cargill": {
+   "title": "Cargill / ADM Philippines — origination operations coordinator (Gen. Santos), hub buyer, FSQR supervisor postings 2026",
+   "url": "https://careers.cargill.com/ro/post-vacant/general-santos/origination-operations-coordinator/23251/88927030016"
+  },
+  "vet_sales": {
+   "title": "JobStreet — VetSolutions sales representative & poultry technical support; Vetnext relationship account manager (2026)",
+   "url": "https://ph.jobstreet.com/VetSolutions-jobs/full-time"
+  },
+  "cocoa": {
+   "title": "T.P. Food Processing (Cocoa Monster) supply chain officer; Magellan Commodities coffee QA supervisor postings",
+   "url": "https://bossjob.com/zh-tw/job/supply-chain-executive-taguig-301468"
+  },
+  "dubai_hosp": {
+   "title": "Dubai hospitality 2026 — waiter AED 1,800–3,500, senior waiter/host AED 2,500–5,500, chef de partie AED 4–7k (recruiter guide); Naukrigulf waiter AED 3,500–4,000 for Filipino HRM grads; avg waiter AED 2,550 (Indeed Jan 2026)",
+   "url": "https://www.soegjobs.com/what-is-the-average-salary-offered-in-uae-in-hospitality-industry-in-dubai/"
+  },
+  "macau": {
+   "title": "Macau DSEC / Macau Business — casino-sector employer offers ~MOP 14,600/mo; dealer jobs reserved for residents; agencies deployed 15,000+ Filipinos to the six operators",
+   "url": "https://macaubusiness.com/casino-positions-remain-most-sought-after-2/"
+  },
+  "area_sales": {
+   "title": "JobStreet / PayScale PH — feeds area sales manager ₱38–50k (Easy Bio), fertilizer area manager ₱25–30k (Atlas); area sales manager early ₱366k/yr → avg ₱597k; farm machinery ASM posts (BS Agri)",
+   "url": "https://ph.jobstreet.com/companies/easy-bio-philippines-168556312948599/salaries/area-sales-manager"
+  },
+  "fpa": {
+   "title": "JobStreet — regulatory roles for Fertilizer and Pesticide Authority (FPA) product registration and compliance",
+   "url": "https://ph.jobstreet.com/plantation-jobs/in-Rizal-Baras-Rizal"
+  }
+ },
+ "roles": [
+  {
+   "id": "travel_consultant",
+   "title": "Travel Consultant / Travel Agent",
+   "field": "tourism_hospitality",
+   "summary": "Plans and books trips, fares and packages for clients.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     40000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.3,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_tour",
+    "js_tourgrad",
+    "payscale_tc"
+   ]
+  },
+  {
+   "id": "travel_sales_global",
+   "title": "Travel Sales Coordinator (global / luxury clients)",
+   "field": "tourism_hospitality",
+   "summary": "Sells and services trips for foreign or high-end clients, often in BPO-style offices.",
+   "track": "Client",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     32000,
+     50000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.5,
+    "ph_market_presence": "high",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_tourgrad"
+   ]
+  },
+  {
+   "id": "remote_travel_sales",
+   "title": "Remote Travel Sales Specialist (foreign agencies)",
+   "field": "tourism_hospitality",
+   "summary": "Works from home selling cruises and trips for overseas agencies, paid near ₱70k.",
+   "track": "Client",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     50000,
+     75000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 1.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "cruiseglobe"
+   ]
+  },
+  {
+   "id": "corporate_travel",
+   "title": "Corporate Travel Administrator",
+   "field": "tourism_hospitality",
+   "summary": "Handles business travel bookings and policies for companies and shared-services centers.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     30000,
+     70000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.4,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_tourgrad"
+   ]
+  },
+  {
+   "id": "tour_coordinator",
+   "title": "Tour Coordinator / Tour Operator Staff",
+   "field": "tourism_hospitality",
+   "summary": "Builds itineraries and runs group tours, suppliers and logistics.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     18000,
+     35000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.2,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_tour"
+   ]
+  },
+  {
+   "id": "tour_guide",
+   "title": "Tour Guide (DOT-accredited)",
+   "field": "tourism_hospitality",
+   "summary": "Leads visitors on site, often freelance; Bicol examples include Donsol whale sharks and Mayon.",
+   "track": "Indie",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     55000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": "DOT accreditation",
+   "sources": [
+    "dot_jobs",
+    "bicol_tour",
+    "paylab_guide"
+   ]
+  },
+  {
+   "id": "cabin_crew",
+   "title": "Flight Attendant / Cabin Crew",
+   "field": "tourism_hospitality",
+   "summary": "Keeps passengers safe and served in flight; pay grows with flight hours and rank.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     26000,
+     80000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": "Middle East carriers: about AED 4,980 basic + allowances"
+   },
+   "requirements": "Height, swimming and fitness screening",
+   "sources": [
+    "fa_pay",
+    "gd_ceb",
+    "gulf"
+   ]
+  },
+  {
+   "id": "ground_staff",
+   "title": "Airport Ground Staff / Passenger Service Agent",
+   "field": "tourism_hospitality",
+   "summary": "Checks in passengers, handles boarding and airport service.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     14000,
+     25000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "gd_ceb"
+   ]
+  },
+  {
+   "id": "airline_reservations",
+   "title": "Airline Reservations / Ticketing Agent",
+   "field": "tourism_hospitality",
+   "summary": "Books and changes flights and fares for an airline or agency.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     18000,
+     32000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "stable",
+    "remote_friendliness": 0.4,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "gd_ceb",
+    "js_tour"
+   ]
+  },
+  {
+   "id": "ota_support",
+   "title": "Travel Customer Support (OTA / cruise line contact center)",
+   "field": "tourism_hospitality",
+   "summary": "Supports travelers by phone or chat for booking platforms and cruise lines.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     18000,
+     35000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.5,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "rcg_csr"
+   ]
+  },
+  {
+   "id": "events_coordinator",
+   "title": "Events / MICE Coordinator",
+   "field": "tourism_hospitality",
+   "summary": "Plans conferences, weddings and corporate events: venues, suppliers, programs.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     40000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.1,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "event_pay"
+   ]
+  },
+  {
+   "id": "events_entrepreneur",
+   "title": "Events & Wedding Planner (own business)",
+   "field": "tourism_hospitality",
+   "summary": "Runs a planning business; income varies with bookings.",
+   "track": "Indie",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     0,
+     80000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "growing",
+    "remote_friendliness": 0.1,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "event_pay",
+    "ched_entrep"
+   ]
+  },
+  {
+   "id": "tourism_officer",
+   "title": "Tourism Operations Officer (LGU / DOT)",
+   "field": "tourism_hospitality",
+   "summary": "Promotes destinations, runs tourism programs and data for a town, province or the DOT.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     32000,
+     42000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": "Civil Service (2nd level) eligibility",
+   "sources": [
+    "dot_too",
+    "sg2026"
+   ]
+  },
+  {
+   "id": "destination_marketing",
+   "title": "Destination / Tourism Marketing Specialist",
+   "field": "tourism_hospitality",
+   "summary": "Markets resorts, destinations or travel brands online and offline.",
+   "track": "IC",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.5,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "dot_jobs",
+    "mkt_hotel"
+   ]
+  },
+  {
+   "id": "front_office",
+   "title": "Hotel Front Office / Guest Services Agent",
+   "field": "tourism_hospitality",
+   "summary": "Checks guests in and out, handles requests and payments.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     18000,
+     28000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "high",
+    "abroad": "Gulf/Europe hotels via DMW-accredited agencies"
+   },
+   "requirements": null,
+   "sources": [
+    "js_tour",
+    "tracer",
+    "gulf"
+   ]
+  },
+  {
+   "id": "guest_relations",
+   "title": "Guest Relations Officer",
+   "field": "tourism_hospitality",
+   "summary": "Looks after VIPs and guest experience, handles complaints.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     18000,
+     35000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_tour",
+    "gro"
+   ]
+  },
+  {
+   "id": "hotel_sales",
+   "title": "Hotel / Resort Sales & Marketing Executive",
+   "field": "tourism_hospitality",
+   "summary": "Sells rooms, events and packages to companies and travel partners.",
+   "track": "Client",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     30000,
+     70000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.2,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_tour",
+    "hotel_sales"
+   ]
+  },
+  {
+   "id": "revenue_reservations",
+   "title": "Hotel Reservations / Revenue Analyst",
+   "field": "tourism_hospitality",
+   "summary": "Manages room inventory and pricing to maximize occupancy and revenue.",
+   "track": "IC",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     75000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.4,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_tour",
+    "revenue"
+   ]
+  },
+  {
+   "id": "fnb_supervisor",
+   "title": "Restaurant / F&B Supervisor (management trainee path)",
+   "field": "tourism_hospitality",
+   "summary": "Runs restaurant shifts, staff and service standards; management trainee programs start near ₱20–25k.",
+   "track": "Mgmt",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     40000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "mt_fnb"
+   ]
+  },
+  {
+   "id": "culinary",
+   "title": "Cook / Chef (hotel, resort, restaurant)",
+   "field": "tourism_hospitality",
+   "summary": "Prepares food from line cook up to executive chef; executive chef posts reach ₱60–80k.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     18000,
+     80000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "high",
+    "abroad": "Cruise and Gulf kitchens hire many Filipinos"
+   },
+   "requirements": "TESDA NC II often asked",
+   "sources": [
+    "chef"
+   ]
+  },
+  {
+   "id": "housekeeping_sup",
+   "title": "Housekeeping Supervisor",
+   "field": "tourism_hospitality",
+   "summary": "Leads room and public-area cleaning teams and standards.",
+   "track": "Mgmt",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     52000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": "Qatar/Gulf hotel hiring via agencies"
+   },
+   "requirements": null,
+   "sources": [
+    "gulf",
+    "hk"
+   ]
+  },
+  {
+   "id": "hotel_manager",
+   "title": "Hotel / Resort Operations Manager",
+   "field": "tourism_hospitality",
+   "summary": "Runs a property's operations, staff, budget and guest satisfaction.",
+   "track": "Mgmt",
+   "min_years": 6,
+   "market": {
+    "ph_monthly_php": [
+     45000,
+     130000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_tour",
+    "hotel_mgr",
+    "jsc_hosp"
+   ]
+  },
+  {
+   "id": "cruise_guest_services",
+   "title": "Cruise Ship Guest Services (abroad)",
+   "field": "tourism_hospitality",
+   "summary": "Front desk of a cruise ship: guest requests, accounts and problems, in shared cabins on long contracts.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "low",
+    "abroad": "$1,700–3,250/mo guest services; managers $3,125–6,000"
+   },
+   "requirements": "Seafarer documents; contracts of 4–6 months",
+   "sources": [
+    "cruise_pay"
+   ]
+  },
+  {
+   "id": "japan_ssw_hotel",
+   "title": "Japan Hotel Worker (Specified Skilled Worker, accommodation)",
+   "field": "tourism_hospitality",
+   "summary": "Front desk, hospitality and restaurant service in Japanese hotels and ryokan.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": "¥180k–230k/mo base, year 1"
+   },
+   "requirements": "JLPT N4 + SSW accommodation test",
+   "sources": [
+    "ssw_acc"
+   ]
+  },
+  {
+   "id": "hospitality_instructor",
+   "title": "Tourism / Hospitality Instructor",
+   "field": "tourism_hospitality",
+   "summary": "Teaches tourism and hospitality courses in colleges or TESDA centers.",
+   "track": "IC",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     22000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.2,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": "Master's degree usually required for college",
+   "sources": [
+    "js_tour",
+    "instr"
+   ]
+  },
+  {
+   "id": "tourism_entrepreneur",
+   "title": "Tourism Entrepreneur (tour agency, homestay, surf camp)",
+   "field": "tourism_hospitality",
+   "summary": "Runs a small tourism business; Gubat surf camps and Donsol tours are local examples.",
+   "track": "Indie",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     0,
+     100000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "growing",
+    "remote_friendliness": 0.1,
+    "ph_market_presence": "medium",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": "DOT accreditation for some businesses",
+   "sources": [
+    "bicol_tour",
+    "ched_entrep"
+   ]
+  },
+  {
+   "id": "ecotourism_officer",
+   "title": "Ecotourism / Protected Area Tourism Officer",
+   "field": "tourism_hospitality",
+   "summary": "Manages visitors and sustainability in parks and marine sanctuaries.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     32000,
+     42000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": "Civil Service eligibility for government posts",
+   "sources": [
+    "sg2026",
+    "bicol_tour"
+   ]
+  },
+  {
+   "id": "casino_host",
+   "title": "Casino / Integrated Resort Host (VIP services)",
+   "field": "tourism_hospitality",
+   "summary": "Builds relationships with high-value guests at Okada, Solaire, City of Dreams and Newport World Resorts.",
+   "track": "Client",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     35000,
+     66000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": "Macau, Singapore and cruise casinos hire Filipinos"
+   },
+   "requirements": null,
+   "sources": [
+    "okada"
+   ]
+  },
+  {
+   "id": "concierge",
+   "title": "Concierge (hotel, residences)",
+   "field": "tourism_hospitality",
+   "summary": "Books tours, transport and dining and solves guest requests at the lobby desk.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     18000,
+     27000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "concierge"
+   ]
+  },
+  {
+   "id": "duty_manager",
+   "title": "Duty Manager / Front Office Manager",
+   "field": "tourism_hospitality",
+   "summary": "Runs the hotel on shift: front desk team, escalations, rooms and cash.",
+   "track": "Mgmt",
+   "min_years": 3,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "duty"
+   ]
+  },
+  {
+   "id": "fnb_manager",
+   "title": "Restaurant / F&B Outlet Manager",
+   "field": "tourism_hospitality",
+   "summary": "Runs a restaurant or hotel outlet: staff, costs, menu and service quality.",
+   "track": "Mgmt",
+   "min_years": 3,
+   "market": {
+    "ph_monthly_php": [
+     30000,
+     58000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": "Gulf hotel F&B roles via agencies"
+   },
+   "requirements": null,
+   "sources": [
+    "fnb_mgr",
+    "jsc_hosp"
+   ]
+  },
+  {
+   "id": "mice_sales",
+   "title": "MICE / Events Sales Manager",
+   "field": "tourism_hospitality",
+   "summary": "Sells conferences, incentive trips and banquets to companies and associations.",
+   "track": "Client",
+   "min_years": 3,
+   "market": {
+    "ph_monthly_php": [
+     35000,
+     70000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.2,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "jsc_hosp",
+    "hotel_sales"
+   ]
+  },
+  {
+   "id": "flight_dispatcher",
+   "title": "Flight Dispatcher / Flight Operations Officer",
+   "field": "tourism_hospitality",
+   "summary": "Plans flights with pilots: routes, fuel, weather and weight, from an airline operations center.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     35000,
+     50000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": "CAAP dispatcher license (training course)",
+   "sources": [
+    "dispatch"
+   ]
+  },
+  {
+   "id": "crew_scheduler",
+   "title": "Airline Crew Scheduler / Crew Control",
+   "field": "tourism_hospitality",
+   "summary": "Builds crew rosters and fixes them in real time when flights change.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     22000,
+     35000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.1,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "crewsched"
+   ]
+  },
+  {
+   "id": "ramp_agent",
+   "title": "Ramp / Load Control Agent",
+   "field": "tourism_hospitality",
+   "summary": "Handles aircraft turnaround on the apron: loading, baggage, load sheets and pushback.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     9000,
+     30000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": "Japan SSW aviation route"
+   },
+   "requirements": "Driver's license often required",
+   "sources": [
+    "ramp"
+   ]
+  },
+  {
+   "id": "air_cargo",
+   "title": "Air Cargo Services Officer",
+   "field": "tourism_hospitality",
+   "summary": "Coordinates cargo and mail loading, freighters and cargo-office paperwork at the airport.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     40000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "cargo_air",
+    "ramp"
+   ]
+  },
+  {
+   "id": "airline_revenue",
+   "title": "Airline Revenue Management / Pricing Analyst",
+   "field": "tourism_hospitality",
+   "summary": "Sets fares and seat or cargo capacity by route to maximize airline revenue.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     24000,
+     50000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.3,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": "Stats/Excel strength; airline RM experience is a plus",
+   "sources": [
+    "ceb_rm"
+   ]
+  },
+  {
+   "id": "airline_sales_wfh",
+   "title": "Airline Sales & Groups Support (work from home)",
+   "field": "tourism_hospitality",
+   "summary": "Handles airline group sales, fares and reservations remotely for foreign carriers.",
+   "track": "Client",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     35000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 1.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "air_wfh"
+   ]
+  },
+  {
+   "id": "crewing_docs",
+   "title": "Crewing / Visa Documentation Officer (maritime, airlines)",
+   "field": "tourism_hospitality",
+   "summary": "Processes seafarer and crew visas, contracts and travel documents.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     33000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.2,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "visa"
+   ]
+  },
+  {
+   "id": "visa_consultant",
+   "title": "Visa / Immigration Consultant",
+   "field": "tourism_hospitality",
+   "summary": "Prepares and tracks visa and work-permit applications for travelers, workers and expats.",
+   "track": "Client",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     18000,
+     50000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.4,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "visa"
+   ]
+  },
+  {
+   "id": "ota_partner",
+   "title": "OTA Partner / Market Manager (Agoda-type)",
+   "field": "tourism_hospitality",
+   "summary": "Grows hotels and homes on a booking platform: pricing, content and promotions.",
+   "track": "Client",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     35000,
+     80000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "growing",
+    "remote_friendliness": 0.3,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "agoda"
+   ]
+  },
+  {
+   "id": "spa_therapist",
+   "title": "Spa / Wellness Therapist",
+   "field": "tourism_hospitality",
+   "summary": "Gives massages and treatments in hotels, resorts, day spas or cruise ships.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     14000,
+     30000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "high",
+    "abroad": "Cruise spas up to ~$3,000/mo"
+   },
+   "requirements": "TESDA massage NC II",
+   "sources": [
+    "spa",
+    "cruise_pay2"
+   ]
+  },
+  {
+   "id": "spa_manager",
+   "title": "Spa / Wellness Manager",
+   "field": "tourism_hospitality",
+   "summary": "Runs a hotel or day spa: therapists, bookings, products and revenue.",
+   "track": "Mgmt",
+   "min_years": 3,
+   "market": {
+    "ph_monthly_php": [
+     28000,
+     62000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "spa"
+   ]
+  },
+  {
+   "id": "attractions_ops",
+   "title": "Theme Park / Attractions Operations Supervisor",
+   "field": "tourism_hospitality",
+   "summary": "Runs rides, guest flow and safety at parks, water parks and attractions.",
+   "track": "Mgmt",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     18000,
+     30000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "ek"
+   ]
+  },
+  {
+   "id": "banquet_manager",
+   "title": "Banquet / Catering Manager",
+   "field": "tourism_hospitality",
+   "summary": "Runs hotel functions and catering: setups, staff and costs for weddings and conferences.",
+   "track": "Mgmt",
+   "min_years": 3,
+   "market": {
+    "ph_monthly_php": [
+     30000,
+     60000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": "Gulf hotels hire banquet staff"
+   },
+   "requirements": null,
+   "sources": [
+    "jsc_hosp",
+    "fnb_mgr"
+   ]
+  },
+  {
+   "id": "tour_product",
+   "title": "Tour Package / Product Developer (travel agency, OTA)",
+   "field": "tourism_hospitality",
+   "summary": "Designs and prices tour packages with hotels, airlines and local operators.",
+   "track": "IC",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     50000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "growing",
+    "remote_friendliness": 0.5,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_tour",
+    "agoda"
+   ]
+  },
+  {
+   "id": "japan_ssw_aviation",
+   "title": "Japan Airport Ground Handling (SSW aviation)",
+   "field": "tourism_hospitality",
+   "summary": "Ramp, baggage and check-in work at Japanese airports for ANA-linked and global ground handlers.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": "¥185k–202.5k/mo base"
+   },
+   "requirements": "JLPT N4 (some posts N2) + driver's license; no tattoos",
+   "sources": [
+    "ssw_avi"
+   ]
+  },
+  {
+   "id": "cruise_waiter",
+   "title": "Cruise Ship Waiter / Bartender (abroad)",
+   "field": "tourism_hospitality",
+   "summary": "Serves dining rooms and bars on cruise lines on 6–9 month contracts.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "low",
+    "abroad": "$1,500–4,000/mo incl. tips"
+   },
+   "requirements": "Seafarer documents; 1 yr F&B experience",
+   "sources": [
+    "cruise_pay2"
+   ]
+  },
+  {
+   "id": "cruise_steward",
+   "title": "Cruise Cabin Steward (abroad)",
+   "field": "tourism_hospitality",
+   "summary": "Cleans and services passenger cabins on cruise ships.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "low",
+    "abroad": "$1,800–4,000/mo incl. tips"
+   },
+   "requirements": "Seafarer documents",
+   "sources": [
+    "cruise_pay2"
+   ]
+  },
+  {
+   "id": "cruise_casino",
+   "title": "Cruise / Casino Dealer & Cashier (abroad)",
+   "field": "tourism_hospitality",
+   "summary": "Runs table games or the cage in ship and resort casinos.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "estimated",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": "Dealer school or casino experience",
+   "sources": [
+    "cruise_depts",
+    "okada"
+   ]
+  },
+  {
+   "id": "cruise_shore",
+   "title": "Cruise Shore Excursions / Activities Staff (abroad)",
+   "field": "tourism_hospitality",
+   "summary": "Sells and runs port tours and onboard activities for guests.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "estimated",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "cruise_depts"
+   ]
+  },
+  {
+   "id": "canada_fss",
+   "title": "Canada Food Service Supervisor / Cook (LMIA)",
+   "field": "tourism_hospitality",
+   "summary": "Supervises restaurant or hotel kitchen staff in Canada; a common route toward residency.",
+   "track": "Mgmt",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": "CAD $17–38/hr"
+   },
+   "requirements": "LMIA job offer; English test",
+   "sources": [
+    "ca_fss"
+   ]
+  },
+  {
+   "id": "gulf_hotel",
+   "title": "Gulf Hotel & Restaurant Staff (Dubai, Qatar, Saudi)",
+   "field": "tourism_hospitality",
+   "summary": "Front office, F&B and kitchen jobs in Gulf hotels and restaurants, often with housing provided.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "low",
+    "abroad": "AED 1,800–5,500/mo + housing/meals; chefs AED 4–7k"
+   },
+   "requirements": "DMW-accredited agency; 1–2 yrs hotel experience",
+   "sources": [
+    "dubai_hosp",
+    "gulf"
+   ]
+  },
+  {
+   "id": "macau_resort",
+   "title": "Macau Integrated Resort Hotel / F&B Staff",
+   "field": "tourism_hospitality",
+   "summary": "Hotel, F&B and guest service in Macau's casino resorts.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "anchored",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": "~MOP 14,600/mo casino-sector offers"
+   },
+   "requirements": "Agency-deployed; non-residents can't deal cards",
+   "sources": [
+    "macau"
+   ]
+  },
+  {
+   "id": "agri_sales_rep",
+   "title": "Agribusiness Sales Representative (feeds, seeds, agri-inputs)",
+   "field": "agribusiness",
+   "summary": "Sells feeds, seeds, fertilizer and agri-chemicals to farms and stores; field-based.",
+   "track": "Client",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     35000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_agri",
+    "xu_agri"
+   ]
+  },
+  {
+   "id": "sales_agronomist",
+   "title": "Sales Agronomist / Field Promoter",
+   "field": "agribusiness",
+   "summary": "Demonstrates products to farmers and runs field trials and promos.",
+   "track": "Client",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     30000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": "Some posts prefer BS Agriculture",
+   "sources": [
+    "js_agri"
+   ]
+  },
+  {
+   "id": "agri_bd_manager",
+   "title": "Agribusiness Sales & Business Development Manager",
+   "field": "agribusiness",
+   "summary": "Leads commercial strategy and key accounts for an agri or food company.",
+   "track": "Mgmt",
+   "min_years": 6,
+   "market": {
+    "ph_monthly_php": [
+     60000,
+     130000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.1,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_agri"
+   ]
+  },
+  {
+   "id": "farm_supervisor",
+   "title": "Farm Supervisor / Farm Manager",
+   "field": "agribusiness",
+   "summary": "Runs daily farm operations, staff, inputs and output (poultry, swine, crops).",
+   "track": "Mgmt",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     35000,
+     90000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "farm_mgr",
+    "js_agjobs"
+   ]
+  },
+  {
+   "id": "farm_ops_manager",
+   "title": "Farm Operations Manager (large commercial farm)",
+   "field": "agribusiness",
+   "summary": "Manages a large farm complex's production, budgets and compliance; top posts reach ₱200–250k.",
+   "track": "Mgmt",
+   "min_years": 6,
+   "market": {
+    "ph_monthly_php": [
+     65000,
+     250000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_agjobs",
+    "farm_mgr"
+   ]
+  },
+  {
+   "id": "commodity_buyer",
+   "title": "Procurement / Commodity Buyer (agri & food)",
+   "field": "agribusiness",
+   "summary": "Buys crops and raw materials, negotiates price and quality with suppliers.",
+   "track": "IC",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     60000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.2,
+    "ph_market_presence": "medium",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "js_agri",
+    "procure"
+   ]
+  },
+  {
+   "id": "agri_supply_chain",
+   "title": "Agri-Food Supply Chain / Logistics Coordinator",
+   "field": "agribusiness",
+   "summary": "Moves produce and goods from farm to market: cold chain, warehousing, delivery.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     35000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.1,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "xu_agri",
+    "procure"
+   ]
+  },
+  {
+   "id": "food_qa",
+   "title": "Food Quality Assurance Officer",
+   "field": "agribusiness",
+   "summary": "Checks food safety and quality (GMP, HACCP) in plants and farms.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     15000,
+     35000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": "Often prefers Food Tech / Chemistry degree",
+   "sources": [
+    "food_qa"
+   ]
+  },
+  {
+   "id": "agri_loan_officer",
+   "title": "Agri / MSME Loan Officer (rural bank, microfinance)",
+   "field": "agribusiness",
+   "summary": "Evaluates and collects loans for farmers and small businesses in the field.",
+   "track": "Client",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     15000,
+     35000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "loan"
+   ]
+  },
+  {
+   "id": "dti_development",
+   "title": "Trade-Industry Development Analyst / Specialist (DTI, Negosyo Center)",
+   "field": "agribusiness",
+   "summary": "Helps MSMEs grow: business counseling, trade fairs, shared service facilities.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     32000,
+     42000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": "Civil Service (2nd level) eligibility",
+   "sources": [
+    "dti",
+    "sg2026"
+   ]
+  },
+  {
+   "id": "coop_officer",
+   "title": "Cooperative Development Officer / Coop Manager",
+   "field": "agribusiness",
+   "summary": "Organizes and runs farmer cooperatives; Sorsogon pili enterprise is coop-run.",
+   "track": "Mgmt",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     32000,
+     42000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "bicol_agri",
+    "sg2026",
+    "cda"
+   ]
+  },
+  {
+   "id": "da_marketing",
+   "title": "Agribusiness & Marketing Assistance Officer (DA)",
+   "field": "agribusiness",
+   "summary": "Links farmers to markets, buyers and programs for the Department of Agriculture.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     32000,
+     42000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": "Civil Service eligibility",
+   "sources": [
+    "xu_agri",
+    "sg2026"
+   ]
+  },
+  {
+   "id": "agri_project_officer",
+   "title": "Agri Development Project Officer (DA, NGO, donor projects)",
+   "field": "agribusiness",
+   "summary": "Runs rural development projects such as abaca rehab, value chains and livelihood.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     42000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.1,
+    "ph_market_presence": "medium",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "abaca",
+    "bicol_agri",
+    "ngo_po",
+    "care_lo"
+   ]
+  },
+  {
+   "id": "agri_insurance",
+   "title": "Agricultural Insurance Officer / Adjuster (PCIC)",
+   "field": "agribusiness",
+   "summary": "Insures crops and livestock and assesses farm losses after disasters.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     30000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "xu_agri",
+    "sg2026"
+   ]
+  },
+  {
+   "id": "export_trade",
+   "title": "Export Marketing / Agri Trade Officer",
+   "field": "agribusiness",
+   "summary": "Prepares products, buyers and documents for agri-food exports.",
+   "track": "IC",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     19000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.2,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "dti",
+    "impex"
+   ]
+  },
+  {
+   "id": "agri_entrepreneur",
+   "title": "Agri-Entrepreneur (farm or agri-processing business)",
+   "field": "agribusiness",
+   "summary": "Builds an agri business: pili, coconut coir, cacao, poultry, processing.",
+   "track": "Indie",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     0,
+     100000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "growing",
+    "remote_friendliness": 0.1,
+    "ph_market_presence": "high",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "ched_entrep",
+    "bicol_agri"
+   ]
+  },
+  {
+   "id": "agri_ecommerce",
+   "title": "Agri-Food E-commerce / Online Seller",
+   "field": "agribusiness",
+   "summary": "Sells farm and processed food products online and through social commerce.",
+   "track": "Indie",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     0,
+     60000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "growing",
+    "remote_friendliness": 0.9,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "ched_entrep"
+   ]
+  },
+  {
+   "id": "msme_consultant",
+   "title": "Small Business Consultant / MSME Bookkeeper",
+   "field": "agribusiness",
+   "summary": "Helps small businesses with plans, records, permits and growth.",
+   "track": "Indie",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     60000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "stable",
+    "remote_friendliness": 0.6,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "ched_entrep"
+   ]
+  },
+  {
+   "id": "biz_dev_franchise",
+   "title": "Business Development / Franchise Coordinator",
+   "field": "agribusiness",
+   "summary": "Opens and supports branches or franchise partners for food and retail brands.",
+   "track": "Client",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.2,
+    "ph_market_presence": "high",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "ched_entrep",
+    "bdo_pay"
+   ]
+  },
+  {
+   "id": "store_manager_trainee",
+   "title": "Store / Branch Manager (retail & food chains)",
+   "field": "agribusiness",
+   "summary": "Runs a branch: staff, stock, sales targets; trainee programs start near ₱20–25k.",
+   "track": "Mgmt",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     18000,
+     30000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "mt_fnb",
+    "agrivet"
+   ]
+  },
+  {
+   "id": "livelihood_officer",
+   "title": "Livelihood / Social Enterprise Officer (NGO)",
+   "field": "agribusiness",
+   "summary": "Helps communities start and run livelihoods and social enterprises.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     35000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.1,
+    "ph_market_presence": "medium",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "abaca",
+    "ngo_po",
+    "care_lo"
+   ]
+  },
+  {
+   "id": "value_chain_analyst",
+   "title": "Agri Value-Chain / Market Research Analyst",
+   "field": "agribusiness",
+   "summary": "Studies prices, demand and supply chains for crops to guide investment and policy.",
+   "track": "IC",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     30000,
+     60000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "growing",
+    "remote_friendliness": 0.4,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "xu_agri"
+   ]
+  },
+  {
+   "id": "japan_ssw_agri",
+   "title": "Japan Farm Worker (Specified Skilled Worker, agriculture)",
+   "field": "agribusiness",
+   "summary": "Works on Japanese farms under the SSW program; a route to save capital for an agri business.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "medium",
+    "abroad": "¥170k–220k/mo base"
+   },
+   "requirements": "JLPT N4 + SSW agriculture test",
+   "sources": [
+    "ssw_agri"
+   ]
+  },
+  {
+   "id": "dar_arpo",
+   "title": "Agrarian Reform Program Officer (DAR)",
+   "field": "agribusiness",
+   "summary": "Supports agrarian reform beneficiaries: land distribution, farmer organizations and support services.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     32000,
+     42000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": "Civil Service (2nd level) eligibility",
+   "sources": [
+    "dar_sg",
+    "sg2026"
+   ]
+  },
+  {
+   "id": "feedmill_sup",
+   "title": "Feed Mill / Agri-Processing Production Supervisor",
+   "field": "agribusiness",
+   "summary": "Runs production shifts in feed mills, rice mills or food plants: output, quality and safety.",
+   "track": "Mgmt",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "ps_prod"
+   ]
+  },
+  {
+   "id": "agrivet_store",
+   "title": "Agrivet Store Supervisor / Branch Manager",
+   "field": "agribusiness",
+   "summary": "Runs an agri-supply store: feeds, vet meds, seeds, stock and farmer customers.",
+   "track": "Mgmt",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     15000,
+     30000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "agrivet"
+   ]
+  },
+  {
+   "id": "nz_dairy",
+   "title": "New Zealand Dairy Farm Assistant (AEWV)",
+   "field": "agribusiness",
+   "summary": "Milks, feeds and cares for cows on NZ dairy farms; can grow into herd manager.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": "NZD $25–30/hr, ~$63–76k/yr + housing"
+   },
+   "requirements": "Accredited employer job offer; farm experience preferred",
+   "sources": [
+    "nz_dairy",
+    "nz_aewv"
+   ]
+  },
+  {
+   "id": "nz_herd_manager",
+   "title": "NZ / Australia Herd Manager / Assistant Farm Manager",
+   "field": "agribusiness",
+   "summary": "Runs herd health, breeding and staff on a dairy farm.",
+   "track": "Mgmt",
+   "min_years": 3,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": "NZD ~$73k+ avg farm salary"
+   },
+   "requirements": "3+ yrs dairy experience",
+   "sources": [
+    "nz_dairy"
+   ]
+  },
+  {
+   "id": "au_farm",
+   "title": "Australia Farm Hand (visa-sponsored)",
+   "field": "agribusiness",
+   "summary": "Works crops, livestock or machinery on Australian farms.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": "AUD $27–34/hr"
+   },
+   "requirements": "Sponsored visa (482 or labour agreement)",
+   "sources": [
+    "au_farm"
+   ]
+  },
+  {
+   "id": "au_meat",
+   "title": "Australia Meat Processing Worker (labour agreement)",
+   "field": "agribusiness",
+   "summary": "Cuts, bones and packs meat in large processing plants.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": "Path to 482 and PR"
+   },
+   "requirements": "Skills test for skilled meat worker; MILA sponsorship",
+   "sources": [
+    "au_farm"
+   ]
+  },
+  {
+   "id": "canada_farm",
+   "title": "Canada Farm / Greenhouse Worker (TFW)",
+   "field": "agribusiness",
+   "summary": "Harvests and tends greenhouse vegetables, fruit or livestock in Canada.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": "CAD $16–19.42/hr"
+   },
+   "requirements": "LMIA job offer",
+   "sources": [
+    "ca_agri"
+   ]
+  },
+  {
+   "id": "korea_eps_agri",
+   "title": "Korea Farm / Livestock Worker (EPS)",
+   "field": "agribusiness",
+   "summary": "Works on Korean crop, livestock or greenhouse farms on a 3-year permit.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": "KRW 10,320/hr minimum (2026)"
+   },
+   "requirements": "EPS-TOPIK Korean test",
+   "sources": [
+    "korea_eps"
+   ]
+  },
+  {
+   "id": "japan_ssw_foodmfg",
+   "title": "Japan Food Factory Worker (SSW food manufacturing)",
+   "field": "agribusiness",
+   "summary": "Produces processed foods, bento, bakery or meat products in Japanese plants.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": null,
+    "pay_basis": "abroad only",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": "¥180k–260k/mo base"
+   },
+   "requirements": "JLPT N4 + SSW food manufacturing test",
+   "sources": [
+    "ssw_foodmfg"
+   ]
+  },
+  {
+   "id": "contract_growing",
+   "title": "Contract Growing / Livestock Production Coordinator",
+   "field": "agribusiness",
+   "summary": "Oversees partner farms raising chickens or pigs for integrators like San Miguel, Bounty and CPF.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     40000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": "Animal science background preferred",
+   "sources": [
+    "contract_grow"
+   ]
+  },
+  {
+   "id": "cold_chain",
+   "title": "Cold Chain / Food Warehouse Supervisor",
+   "field": "agribusiness",
+   "summary": "Runs cold storage and dry warehouses: stock, temperature, dispatch.",
+   "track": "Mgmt",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     28000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "coldchain"
+   ]
+  },
+  {
+   "id": "scm_supervisor",
+   "title": "Supply Chain Supervisor (food & agri)",
+   "field": "agribusiness",
+   "summary": "Coordinates planning, inventory and delivery across plants and warehouses.",
+   "track": "Mgmt",
+   "min_years": 3,
+   "market": {
+    "ph_monthly_php": [
+     28000,
+     50000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.1,
+    "ph_market_presence": "high",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "scm_sup",
+    "coldchain"
+   ]
+  },
+  {
+   "id": "produce_buyer",
+   "title": "Fresh Produce Buyer / Supermarket Fresh Supervisor",
+   "field": "agribusiness",
+   "summary": "Buys and manages fruit, vegetables and meat for supermarkets and distributors.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     15000,
+     30000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "produce"
+   ]
+  },
+  {
+   "id": "dev_bank_lending",
+   "title": "Development Bank Agri-Lending Officer (Landbank-type)",
+   "field": "agribusiness",
+   "summary": "Evaluates and services loans to farmers, cooperatives and agri businesses.",
+   "track": "Client",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     21000,
+     40000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": "Civil Service eligibility for Landbank",
+   "sources": [
+    "lbp"
+   ]
+  },
+  {
+   "id": "agritech_ops",
+   "title": "Agritech Farmer Engagement / Sourcing Officer",
+   "field": "agribusiness",
+   "summary": "Onboards farmers and sources produce for agritech platforms like Mayani.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "growing",
+    "remote_friendliness": 0.3,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "mayani"
+   ]
+  },
+  {
+   "id": "agritech_bd",
+   "title": "Agritech Business Development / Account Officer",
+   "field": "agribusiness",
+   "summary": "Sells agritech services and products to buyers, farms and partners.",
+   "track": "Client",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.3,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "mayani",
+    "bdo_pay"
+   ]
+  },
+  {
+   "id": "origination",
+   "title": "Commodity Origination / Grain Trading Coordinator",
+   "field": "agribusiness",
+   "summary": "Sources corn, copra and other commodities from traders for multinationals like Cargill and ADM.",
+   "track": "IC",
+   "min_years": 2,
+   "market": {
+    "ph_monthly_php": [
+     30000,
+     60000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.1,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "cargill",
+    "procure"
+   ]
+  },
+  {
+   "id": "animal_health_sales",
+   "title": "Animal Health / Vet Pharma Sales Representative",
+   "field": "agribusiness",
+   "summary": "Sells vaccines, feeds additives and vet products to farms and agrivet stores.",
+   "track": "Client",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "medium",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "vet_sales"
+   ]
+  },
+  {
+   "id": "specialty_crop",
+   "title": "Specialty Crop Processing Officer (coffee, cacao, coconut, pili)",
+   "field": "agribusiness",
+   "summary": "Runs sourcing and processing for coffee, cacao, coconut or pili products, from buying to quality control.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     20000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "cocoa",
+    "ps_prod",
+    "bicol_agri"
+   ]
+  },
+  {
+   "id": "fiber_coco_officer",
+   "title": "Fiber / Coconut Development Officer (PhilFIDA, PCA)",
+   "field": "agribusiness",
+   "summary": "Supports abaca and coconut farmers with rehab, planting materials and market links, which is big in Bicol.",
+   "track": "IC",
+   "min_years": 0,
+   "market": {
+    "ph_monthly_php": [
+     32000,
+     42000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "anchored",
+    "demand": "stable",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "low",
+    "bicol_presence": "high",
+    "abroad": null
+   },
+   "requirements": "Civil Service eligibility",
+   "sources": [
+    "abaca",
+    "sg2026"
+   ]
+  },
+  {
+   "id": "area_sales_mgr",
+   "title": "Area Sales Manager (feeds, fertilizer, farm machinery)",
+   "field": "agribusiness",
+   "summary": "Leads distributors, dealers and field reps across a province or region.",
+   "track": "Client",
+   "min_years": 3,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     50000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "sourced",
+    "demand": "growing",
+    "remote_friendliness": 0.0,
+    "ph_market_presence": "high",
+    "bicol_presence": "medium",
+    "abroad": null
+   },
+   "requirements": "Driver's license; territory travel",
+   "sources": [
+    "area_sales"
+   ]
+  },
+  {
+   "id": "agri_regulatory",
+   "title": "Agri Regulatory / Product Registration Officer (FPA, FDA, BAI)",
+   "field": "agribusiness",
+   "summary": "Registers fertilizers, pesticides, feeds or food products with regulators and keeps them compliant.",
+   "track": "IC",
+   "min_years": 1,
+   "market": {
+    "ph_monthly_php": [
+     25000,
+     45000
+    ],
+    "pay_basis": "entry → experienced",
+    "pay_confidence": "estimated",
+    "demand": "stable",
+    "remote_friendliness": 0.2,
+    "ph_market_presence": "low",
+    "bicol_presence": "low",
+    "abroad": null
+   },
+   "requirements": null,
+   "sources": [
+    "fpa"
+   ]
+  }
+ ]
+}

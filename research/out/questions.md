@@ -1,0 +1,272 @@
+# Question bank (Phase 3)
+
+115 questions. R = reverse-worded. disc = how strongly the question separates jobs. gated = only asked if earlier answers point there.
+
+## Context (3)
+
+- **ctx_years** How many years of professional tech experience do you have?
+    - 0–2
+    - 3–5
+    - 6–9
+    - 10–14
+    - 15+
+- **ctx_market** Which job market are you aiming for?
+    - Philippines (local employers)
+    - Global / remote for foreign companies
+    - Both
+- **ctx_pivot** How big a career change are you open to right now?
+    - Small step — use what I already know
+    - Moderate — some new skills are fine
+    - Big pivot — I'll retrain if it's the right fit
+
+## Priorities (weights) (5)
+
+- **pri_pay** How important is this to you: High pay?
+- **pri_demand** How important is this to you: Strong future demand for the role?
+- **pri_remote** How important is this to you: Ability to work remotely?
+- **pri_ph_presence** How important is this to you: Plenty of openings in the Philippines?
+- **pri_stability** How important is this to you: Low risk of the role shrinking or being automated?
+
+## Dealbreakers (filters) (8)
+
+- **db_requires_people_mgmt** How do you feel about managing direct reports (hiring, reviews, coaching)?
+- **db_requires_client_facing** How do you feel about being client- or customer-facing most of the time?
+- **db_heavy_on_call** How do you feel about frequent on-call / night incidents?
+- **db_little_coding** How do you feel about a job with almost no coding?
+- **db_heavy_coding** How do you feel about a job that is mostly coding all day?
+- **db_frequent_travel** How do you feel about frequent travel or on-site client work?
+- **db_variable_income** How do you feel about irregular income (freelance, startup, creator)?
+- **db_mostly_onsite** How do you feel about working mostly on-site in an office?
+
+## Scenario choices (9)
+
+- **cod3** Ideally, how much of your week would be hands-on coding?  _(disc 0.272; → coding)_
+    - Almost none
+    - About a quarter
+    - About half
+    - Most of it
+    - Nearly all
+- **free1** You get a free afternoon at work. What do you pick?  _(disc 0.692; → business, coding, creativity, data, design, people, systems, writing)_
+    - Build a tool or refactor messy code
+    - Dig into data to answer a question
+    - Talk with users or stakeholders
+    - Write a design doc or guide
+    - Automate or harden infrastructure
+    - Sketch a better user experience
+- **sys3** A production app is suddenly slow. What do you want to dig into first?  _(disc 0.507; → coding, data, people, security, systems)_
+    - The code and queries
+    - Infra, network and config
+    - Metrics and logs to find the pattern
+    - Who's affected and keeping them informed
+    - Whether this is an attack
+- **mat3** Which kind of CS subject did you enjoy most?  _(disc 0.912; → A, C, E, I, R, business, coding, data, design, math, security, systems)_
+    - Algorithms, math, theory
+    - Operating systems, networks
+    - Software engineering, projects
+    - HCI, graphics, design
+    - Databases, data mining
+    - IT management, business systems
+    - Security, cryptography
+- **ml1** How do you want to relate to AI in your next role?  _(disc 0.473; → business, coding, math, ml, people)_
+    - Build or train the models themselves
+    - Build products and agents on top of AI models
+    - Use AI as a productivity tool, not the focus
+    - Shape AI strategy, policy or adoption
+    - Keep AI out of my work as much as possible
+- **ppl3** Ideal hours per day in meetings or calls?  _(disc 0.291; → deep_focus, people)_
+    - Under 1
+    - 1–2
+    - 3–4
+    - 5 or more
+- **lead3** In five years, which would you most like to be?  _(disc 0.73; → a_au, a_ec, a_gm, a_ls, a_se, a_tf, business, coding, leadership, people, travel)_
+    - Staff/principal engineer or deep specialist
+    - Engineering or team manager
+    - Director / executive
+    - Running my own product or company
+    - Consultant or advisor to many clients
+    - A specialist with a calm, balanced life
+- **amb3** A new project lands on your desk. What do you prefer?  _(disc 0.154; → ambiguity, creativity, routine)_
+    - A blank page — I'll define it
+    - A rough brief I can shape
+    - Detailed specs I can execute well
+- **onc4** Which on-call setup could you live with?  _(disc 0.217; → a_ls, on_call, pace)_
+    - None at all
+    - Business-hours support only
+    - A rotation, about one week a month
+    - I like being the incident lead
+
+## Career anchors (forced choice) (8)
+
+- **anc1** Being the go-to expert in my field  vs  Authority to run a team or org
+- **anc2** Freedom to choose how and when I work  vs  A secure, predictable career
+- **anc3** Building something of my own  vs  Work that clearly helps people
+- **anc4** Problems others think are impossible  vs  A job that fits around my personal life
+- **anc5** A secure, predictable career  vs  Constant hard challenges
+- **anc6** Freedom from rules and supervision  vs  Climbing the management ladder
+- **anc7** Serving a cause I believe in  vs  Mastering my technical craft
+- **anc8** Starting a venture, even if risky  vs  Time for family, health and hobbies
+
+## Agree/disagree statements (68)
+
+- **cod1** I'd happily spend most of a workday writing and debugging code.  _(disc 0.266; → coding)_
+- **cod2** I'd gladly stop coding day-to-day if a role gave me more influence.  _(R; disc 0.46; → coding, leadership)_
+- **sys1** I enjoy figuring out how servers, networks and cloud services fit together.  _(disc 0.199; → systems)_
+- **sys2** I'd rather someone else handle deployment and infrastructure.  _(R; disc 0.199; → systems)_
+- **dat1** I like digging into a dataset to find out what's really going on.  _(disc 0.193; → data)_
+- **dat2** SQL queries and spreadsheets bore me.  _(R; disc 0.193; → data)_
+- **mat1** I enjoy statistics, probability or mathematical modeling.  _(disc 0.163; → math)_
+- **mat2** I avoid problems that need heavy math.  _(R; disc 0.163; → math)_
+- **sec1** I naturally think about how a system could be attacked or abused.  _(disc 0.219; → security)_
+- **sec2** I'd enjoy hunting for vulnerabilities in other people's systems.  _(gated: security>0.45; disc 0.343; → security, a_ch)_
+- **sec3** Security reviews feel like a chore that slows down real work.  _(R; disc 0.219; → security)_
+- **des1** I notice and care about visual details like spacing, color and typography.  _(disc 0.372; → design, A)_
+- **des2** I enjoy mapping user flows and figuring out what makes an app easy to use.  _(gated: design>0.4; disc 0.157; → design)_
+- **des3** I'd rather not be judged on how something looks.  _(R; disc 0.157; → design)_
+- **wri1** I enjoy writing clear docs, guides or proposals.  _(disc 0.14; → writing)_
+- **wri2** Explaining technical things to non-technical people energizes me.  _(disc 0.336; → writing, people)_
+- **wri3** I put off writing documentation as long as I can.  _(R; disc 0.14; → writing)_
+- **biz1** I care more about the business result than the elegance of the tech.  _(disc 0.184; → business)_
+- **biz2** I'm curious how my company makes money and what customers pay for.  _(disc 0.498; → business, E)_
+- **biz3** Meetings about revenue and KPIs drain me.  _(R; disc 0.184; → business)_
+- **ml2** I'd enjoy training, evaluating or fine-tuning models.  _(gated: ml>0.45; disc 0.209; → ml)_
+- **ml3** Reading AI research and trying new techniques early excites me.  _(gated: ml>0.45; disc 0.446; → ml, I)_
+- **hw1** I like working with physical devices, circuits or equipment.  _(disc 0.369; → hardware, R)_
+- **hw2** I'd enjoy code that controls something in the real world (robots, vehicles, sensors).  _(gated: hardware>0.4; disc 0.136; → hardware)_
+- **ppl1** I prefer days full of conversations over days of solo work.  _(disc 0.196; → people)_
+- **ppl2** After a day of meetings I feel drained.  _(R; disc 0.346; → people, deep_focus)_
+- **ppl4** I enjoy working directly with customers or clients.  _(disc 0.51; → people, E)_
+- **lead1** I want to manage people: hiring, coaching, performance reviews.  _(disc 0.386; → leadership, a_gm)_
+- **lead2** I'd rather grow as a senior expert than become a manager.  _(R; disc 0.329; → leadership, a_tf)_
+- **foc1** I do my best work in long, uninterrupted blocks.  _(disc 0.15; → deep_focus)_
+- **foc2** I get restless if I go a few hours without talking to anyone.  _(R; disc 0.346; → deep_focus, people)_
+- **amb1** I like being handed a vague problem and figuring out what to build.  _(disc 0.122; → ambiguity)_
+- **amb2** I prefer clear requirements and well-defined tasks.  _(R; disc 0.228; → ambiguity, routine)_
+- **onc1** I'm okay being paged at night occasionally if the pay is good.  _(disc 0.157; → on_call)_
+- **onc2** Firefighting a production incident gives me a rush.  _(disc 0.251; → on_call, pace)_
+- **onc3** I want my evenings fully protected from work emergencies.  _(R; disc 0.258; → on_call, a_ls)_
+- **trv1** I'd enjoy working on-site at client offices or traveling for work.  _(disc 0.112; → travel)_
+- **trv2** I'd like regularly meeting clients in person, even outside Metro Manila or abroad.  _(disc 0.308; → travel, people)_
+- **hw3** Working in a data center, lab or on a factory floor sounds appealing.  _(disc 0.369; → hardware, R)_
+- **rou1** I like repeatable processes and checklists.  _(disc 0.351; → routine, C)_
+- **rou2** Doing similar tasks every week bores me quickly.  _(R; disc 0.105; → routine)_
+- **pac1** I thrive when priorities shift fast and things ship every week.  _(disc 0.094; → pace)_
+- **pac2** I prefer a steady, predictable pace.  _(R; disc 0.196; → pace, a_se)_
+- **cre1** I want my work to involve inventing new things, not just executing plans.  _(disc 0.108; → creativity)_
+- **cre2** I'm happiest improving and maintaining something that already works.  _(R; disc 0.213; → creativity, routine)_
+- **ancL1** I'd take a lower salary for a much more stable employer.  _(disc 0.102; → a_se)_
+- **ancL2** I often think about starting my own product or business.  _(disc 0.102; → a_ec)_
+- **ancL3** It matters that my work serves a social good (health, education, public service, climate).  _(disc 0.323; → a_sv, S)_
+- **ancL4** I get bored once a problem stops being hard.  _(disc 0.124; → a_ch)_
+- **ancL5** Work-life balance beats a bigger title or paycheck for me.  _(R; disc 0.246; → a_ls, v_recognition)_
+- **ancL6** I dislike being told exactly how to do my work.  _(disc 0.119; → a_au)_
+- **ancL7** I want to keep going deeper in my technical specialty for years.  _(disc 0.135; → a_tf)_
+- **val1** Titles, promotions and visible recognition matter to me.  _(disc 0.146; → v_recognition)_
+- **val2** A friendly, collaborative team matters more to me than the work itself.  _(disc 0.129; → v_relationships)_
+- **val3** I'd rather work alone on hard problems than spend time building team relationships.  _(R; disc 0.279; → v_relationships, deep_focus)_
+- **val4** Getting promoted fast matters more to me than staying on a team I like.  _(R; disc 0.275; → v_recognition, v_relationships)_
+- **riaR1** I'd enjoy: Setting up hardware, cabling a lab or fixing devices.  _(disc 0.233; → R)_
+- **riaR2** I'd enjoy: Hands-on work you can physically see and touch.  _(disc 0.233; → R)_
+- **riaI1** I'd enjoy: Researching why something works and testing hypotheses.  _(disc 0.237; → I)_
+- **riaI2** I'd enjoy: Reading deep technical articles or papers for fun.  _(disc 0.237; → I)_
+- **riaA1** I'd enjoy: Designing something original: an interface, game, visual or story.  _(disc 0.215; → A)_
+- **riaA2** I'd enjoy: Work where taste and self-expression matter.  _(disc 0.215; → A)_
+- **riaS1** I'd enjoy: Teaching, mentoring or helping someone learn a skill.  _(disc 0.193; → S)_
+- **riaS2** I'd enjoy: Helping a frustrated user finally solve their problem.  _(disc 0.193; → S)_
+- **riaE1** I'd enjoy: Persuading people, pitching ideas or closing a deal.  _(disc 0.314; → E)_
+- **riaE2** I'd enjoy: Leading an initiative and owning the results.  _(disc 0.314; → E)_
+- **riaC1** I'd enjoy: Organizing information and keeping records accurate and compliant.  _(disc 0.246; → C)_
+- **riaC2** I'd enjoy: Making sure standards are followed and everything is in order.  _(disc 0.246; → C)_
+
+## Tiebreakers (only when 2+ cluster roles are in the running) (14)
+
+- **tb_mobile** Which mobile work appeals more?
+    - Going deep on one platform (Swift or Kotlin)
+    - Shipping fast to both with Flutter/React Native
+    - No preference
+- **tb_infra_ops** Which ops area appeals most?
+    - Linux/Windows servers and core services
+    - Virtualization, storage and backups
+    - Microsoft 365, devices and end users
+    - No preference
+- **tb_ml_specialty** Which AI/ML work appeals most?
+    - General ML systems in production
+    - Language and speech
+    - Images and video
+    - Research-grade experiments for products
+    - Building the infrastructure behind research
+    - No preference
+- **tb_architecture** Which architecture area appeals most?
+    - Application and software design
+    - Integrations and APIs
+    - Cloud platforms
+    - Data platforms
+    - Security
+    - Networks
+    - No preference
+- **tb_erp_crm** Which enterprise platform world appeals most?
+    - SAP (functional config)
+    - SAP (ABAP/BTP development)
+    - Salesforce
+    - ServiceNow
+    - Microsoft Dynamics / Oracle
+    - Process improvement, any tool
+    - No preference
+- **tb_security_eng** Which security engineering focus appeals most?
+    - Security tooling and detection
+    - Cloud security
+    - Application/code security
+    - Identity and access
+    - Securing CI/CD pipelines
+    - No preference
+- **tb_low_level** Which low-level work appeals most?
+    - OS, runtimes, databases internals
+    - Compilers and languages
+    - Profiling and speed
+    - Scientific/HPC computing
+    - No preference
+- **tb_enterprise_dev** Which business domain appeals most?
+    - Corporate systems (Java/.NET)
+    - E-commerce platforms
+    - System integrations
+    - Payments and fintech
+    - Compliance/regtech
+    - Mainframe core systems
+    - No preference
+- **tb_games** Which game work appeals most?
+    - Gameplay programming
+    - Rendering/engine
+    - Multiplayer backends
+    - AR/VR
+    - Game design
+    - Technical art
+    - No preference
+- **tb_physical_sw** Which physical-world software appeals most?
+    - Devices and firmware
+    - Robots
+    - Vehicles and EVs
+    - No preference
+- **tb_analytics** Which analytics work appeals most?
+    - General business questions
+    - Dashboards and BI models
+    - Product usage and A/B tests
+    - Marketing and customers
+    - No preference
+- **tb_quant** Which quantitative work appeals most?
+    - Coding trading/risk systems
+    - Financial modeling
+    - Optimization (logistics, scheduling)
+    - Statistics and study design
+    - No preference
+- **tb_offense** Which offensive security work appeals most?
+    - Pentesting apps and networks
+    - Full adversary emulation
+    - Breaking AI systems
+    - Reverse-engineering malware
+    - No preference
+- **tb_domain** Which mission appeals most?
+    - Healthcare
+    - Biology/genomics
+    - Government services
+    - Education
+    - Climate and energy
+    - No preference
