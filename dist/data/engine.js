@@ -235,9 +235,11 @@
     const issues = consistency(E, st);
     const meanConf = E.dims.reduce((s, d) => s + st.conf[d], 0) / E.dims.length;
     const DL = E.dims;
+    // opts.all: after the top n, append every other role (filters still apply) in score order.
+    const rest = opts.all ? pool.filter(r => !picked.includes(r)) : [];
     return {
       state: st, issues, profileConfidence: Math.max(0, meanConf - 0.04 * issues.length),
-      top: picked.map(r => {
+      top: picked.concat(rest).map(r => {
         const contrib = DL.map(d => ({ d, w: sc.weights[d], u: st.est[d], j: r.job.traits[d] }))
           .filter(c => c.w > 0.05);
         const why = contrib.filter(c => Math.abs(c.u - c.j) < 0.2 && Math.abs(c.u - 0.5) > 0.15)

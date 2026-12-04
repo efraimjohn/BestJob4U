@@ -274,7 +274,7 @@ def build(field):
               "Destination":sorted({j["market"]["destination"] for j in jobs if j["market"]["destination"]}),
               "Track":["Individual contributor","Management","Client-facing","Independent"],
               "Other":["Government","Bicol / provinces","Remote-friendly"],"Demand":["Hot","Growing","Stable"]},
-            "pay_label":"pay/mo","market_names":{"PH":"Philippine","Global":"abroad","Both":"Philippine and abroad"}}}
+            "pay_label":"pay/mo","market_names":{"PH":"the Philippines","Global":"abroad","Both":"the Philippines and abroad"}}}
     return data, dims
 
 # ---------------- questions ----------------

@@ -562,8 +562,12 @@ function bindBlock(nx) {
 const FG = { 'Market': ['PH', 'Global'], 'Work mode': ['Remote-friendly', 'Hybrid', 'Mostly onsite'],
   'Track': ['Individual contributor', 'Lead / hybrid', 'Management', 'Client-facing', 'Independent'], 'Demand': ['Hot', 'Growing', 'Stable'] };
 function whyText(r) {
-  const parts = r.why.map(w => `${w.u > 0.5 ? 'high' : 'low'} ${low(w.d)}`);
-  return parts.length ? `you both have ${parts.join(', ')}.` : 'a balanced match across many traits.';
+  const g = d => D.trait_model.dimensions[d].group, hi = w => w.u > 0.5;
+  const parts = r.why.map(w => ['skills', 'style'].includes(g(w.d)) ? `${hi(w) ? 'plenty of' : 'little'} ${low(w.d)}`
+    : g(w.d) === 'riasec' ? `${hi(w) ? 'strong' : 'low'} ${low(w.d)} interests`
+    : `${hi(w) ? 'valuing' : 'not prioritising'} ${low(w.d)}`);
+  const list = parts.length > 2 ? parts.slice(0, -1).join('; ') + '; and ' + parts[parts.length - 1] : parts.join(' and ');
+  return parts.length ? `it matches you on ${list}.` : 'a balanced match across many traits.';
 }
 function renderResults() {
   const v = $('#v-results');
@@ -572,8 +576,6 @@ function renderResults() {
   const FGx = (D.ui && D.ui.filter_groups) || FG;
   const res = Engine.results(E, S.answers, { filter: filt, n: 10 });
   const st = res.state;
-  const cs = Object.values(st.conf).sort((a, b) => b - a).slice(0, 20);
-  const conf = pct(cs.reduce((a, b) => a + b, 0) / cs.length - 0.04 * res.issues.length);
   const mk = st.ctx.market; const mkName = (D.ui && D.ui.market_names) ? D.ui.market_names[mk] : mk === 'PH' ? 'Philippine' : mk === 'Global' ? 'global' : 'Philippine and global';
   const active = Object.entries(filters);
   const items = res.top.map((r, i) => {
@@ -600,8 +602,8 @@ function renderResults() {
     .map(d => ({ d, u: st.est[d], c: st.conf[d] })).filter(x => x.c > 0.2).sort((a, b) => Math.abs(b.u - .5) - Math.abs(a.u - .5)).slice(0, 10)
     .map(x => `<div class="prow"><span>${esc(lab(x.d))}</span><span class="bar"><i style="width:${pct(x.u)}%"></i></span></div>`).join('');
   v.innerHTML = `<div class="narrow">
-    <div class="rhead"><h1>Your top 10</h1><span class="mute" style="font-size:13px">${S.answers.length} answers · ${conf}% confidence</span></div>
-    <p class="mute" style="margin:8px 0 0;font-size:15px">${esc(FD().name)} · ranked by trait fit, then by demand in the ${mkName} market. ${isTech() ? 'PH pay is monthly base for a senior hire.' : 'Pay is monthly: entry to experienced in the Philippines; abroad pay is gross, converted to pesos.'}</p>
+    <div class="rhead"><h1>Your top 10</h1><span class="mute" style="font-size:13px">Based on ${S.answers.length} answers</span></div>
+    <p class="mute" style="margin:8px 0 0;font-size:15px">${esc(FD().name)} · ranked by trait fit, then by demand ${isTech() ? `in the ${mkName} market` : mk === 'Global' ? 'abroad' : `in ${mkName}`}. ${isTech() ? 'PH pay is monthly base for a senior hire.' : 'Pay is monthly: entry to experienced in the Philippines; abroad pay is gross, converted to pesos.'}</p>
     ${res.issues.length ? `<div class="notice">Some answers pulled in opposite directions on ${[...new Set(res.issues.map(i => esc(low(i.dim))))].join(', ')}, so those traits are less certain.</div>` : ''}
     <div class="fbar"><button class="chip ${sheetOpen || active.length ? 'on' : ''}" id="fbtn" aria-expanded="${sheetOpen}">Filters${active.length ? ' · ' + active.length : ''}</button>
       ${active.map(([g, t]) => `<button class="chip x" data-rm="${esc(g)}" aria-label="Remove filter ${esc(t)}">${esc(t)} <span aria-hidden="true">✕</span></button>`).join('')}</div>
