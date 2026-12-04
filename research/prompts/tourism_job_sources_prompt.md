@@ -36,6 +36,12 @@ Rules: no made-up links, no job lists copied from other AI answers, no news arti
 
 ---
 
+## FINAL (send after batch 4)
+
+Combine all 4 batches into ONE markdown file, roles 1–54 in order, same format, nothing summarized or dropped. Add a top section "All sources" listing every unique source once (name | type | official URL | search URL pattern | roles it serves). If it doesn't fit in one reply, split it into numbered parts and tell me when it's complete.
+
+---
+
 ## BATCH 1 of 4 (roles 1–14)
 1. Travel Consultant / Travel Agent [PH]
 2. Travel Sales Coordinator (global / luxury clients) [PH]

@@ -101,6 +101,14 @@ li:first-child .rowbtn .rk{color:var(--acc)}
 @media(max-width:600px){.det{padding:0 14px 18px}}
 .det p{margin:0}
 .det b{font-weight:600}
+.fj{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.fj h4{margin:4px 0 0;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.fj .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fj a.btn.all{min-height:48px;font-size:15px;background:var(--acc);border-color:var(--acc);color:#fff}
+.fj .ai{border-radius:24px}
+.fj a.btn{min-height:42px;padding:8px 6px;font-weight:600;font-size:14px;text-align:center;background:var(--panel)}
+.fj .warn{font-size:13px;background:var(--warnBg);color:var(--warn);border-radius:10px;padding:8px 10px}
+.fj .warn a{color:inherit}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px 14px;font-size:14px;border-top:1px solid var(--line);padding-top:10px;color:var(--mute)}
 .kv b{display:block;color:var(--ink);font-weight:600;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
@@ -562,6 +570,69 @@ function bindBlock(nx) {
 /* ---------- results ---------- */
 const FG = { 'Market': ['PH', 'Global'], 'Work mode': ['Remote-friendly', 'Hybrid', 'Mostly onsite'],
   'Track': ['Individual contributor', 'Lead / hybrid', 'Management', 'Client-facing', 'Independent'], 'Demand': ['Hot', 'Growing', 'Stable'] };
+// Find jobs (design rule, Soup picked option A 2026-12-04: every site group shown inside the card —
+// Philippines / Employers / Abroad — as equal plain buttons under one "Search all" button (a Google site: search across the first group); DMW check on abroad routes; AI search: pill at the bottom, "coming soon", no colour yet).
+// Site list mirrors the sources Claude uses for Soup's Quest job hunts, plus field and destination sites.
+function jobQ(j) { return j.title.replace(/\s*\(.*?\)/g, '').split(' / ')[0].trim(); }
+function sitesFor(j) {
+  const q = jobQ(j), e = encodeURIComponent(q), sl = q.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const L = (loc) => `https://www.linkedin.com/jobs/search/?keywords=${e}${loc ? '&location=' + encodeURIComponent(loc) : ''}`;
+  const LE = (co) => `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(q + ' ' + co)}`;
+  const S = {
+    JobStreet: `https://ph.jobstreet.com/${sl}-jobs`, Indeed: `https://ph.indeed.com/jobs?q=${e}`, LinkedIn: L('Philippines'),
+    Kalibrr: `https://www.kalibrr.com/home/co/Philippines/te/${e}/1`, Bossjob: `https://bossjob.ph/en-us/jobs-hiring/${sl}-jobs`,
+    PhilJobNet: `https://philjobnet.gov.ph/job-vacancies/0/${e}/0`,
+  };
+  const m = j.market || {}, tags = j.tags || [], dest = m.destination;
+  const ph = ['JobStreet', 'Indeed', 'LinkedIn', 'Kalibrr', 'Bossjob', 'PhilJobNet'].map(n => ({ n, u: S[n] }));
+  const gov = tags.includes('Government') ? [{ n: 'CSC (gov’t jobs)', u: 'https://csc.gov.ph/career/' }] : [];
+  const DEST = {
+    'Japan': [{ n: 'GaijinPot', u: 'https://jobs.gaijinpot.com/' }, { n: 'YOLO JAPAN', u: 'https://www.yolo-japan.com/en/' }, { n: 'Daijob', u: 'https://www.daijob.com/en/' }, { n: 'LinkedIn Japan', u: L('Japan') }],
+    'New Zealand': [{ n: 'Seek NZ', u: `https://nz.seek.com/${sl}-jobs` }, { n: 'LinkedIn NZ', u: L('New Zealand') }],
+    'Australia': [{ n: 'Seek AU', u: `https://www.seek.com.au/${sl}-jobs` }, { n: 'LinkedIn Australia', u: L('Australia') }],
+    'Canada': [{ n: 'Job Bank Canada', u: `https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring=${e}` }, { n: 'LinkedIn Canada', u: L('Canada') }],
+    'Middle East': [{ n: 'Bayt (Gulf)', u: `https://www.bayt.com/en/uae/jobs/${sl}-jobs/` }, { n: 'Naukrigulf', u: `https://www.naukrigulf.com/${sl}-jobs` }, { n: 'LinkedIn UAE', u: L('United Arab Emirates') }],
+    'Cruise ship': [{ n: 'Royal Caribbean', u: 'https://careers.royalcaribbeangroup.com/ship' }, { n: 'All Cruise Jobs', u: 'https://www.allcruisejobs.com/' }, { n: 'LinkedIn', u: L('') }],
+    'Macau': [{ n: 'LinkedIn Macau', u: L('Macau') }],
+    'Korea': [{ n: 'DMW (Korea EPS)', u: 'https://dmw.gov.ph/' }],
+  };
+  const techAbroad = [{ n: 'LinkedIn worldwide', u: L('Worldwide') }, { n: 'Japan Dev', u: 'https://japan-dev.com/jobs' }, { n: 'TokyoDev', u: 'https://www.tokyodev.com/jobs' }, { n: 'GaijinPot', u: 'https://jobs.gaijinpot.com/' },
+    { n: 'Wellfound', u: 'https://wellfound.com/jobs' }, { n: 'We Work Remotely', u: `https://weworkremotely.com/remote-jobs/search?term=${e}` }, { n: 'Remote OK', u: 'https://remoteok.com/' }, { n: 'Glassdoor', u: `https://www.glassdoor.com/Job/jobs.htm?sc.keyword=${e}` }];
+  const routeAbroad = [{ n: 'LinkedIn worldwide', u: L('Worldwide') }, { n: 'Bayt (Gulf)', u: `https://www.bayt.com/en/uae/jobs/${sl}-jobs/` }, { n: 'Naukrigulf', u: `https://www.naukrigulf.com/${sl}-jobs` }, { n: 'GaijinPot', u: 'https://jobs.gaijinpot.com/' }];
+  const AIR = ['cabin_crew', 'ground_staff', 'airline_reservations', 'flight_dispatcher', 'crew_scheduler', 'ramp_agent', 'air_cargo', 'airline_revenue', 'airline_sales_wfh'];
+  const HOTEL = ['T_GUEST', 'T_FNB', 'T_MGMT', 'T_WELL'];
+  let emp = [];
+  if (AIR.includes(j.id)) emp = ['Philippine Airlines', 'Cebu Pacific', 'AirAsia Philippines'];
+  else if (HOTEL.includes(j.family) && !m.abroad_only && !['ota_support', 'attractions_ops'].includes(j.id)) emp = ['Shangri-La', 'Marriott', 'Accor'];
+  else if (j.id === 'casino_host') emp = ['Okada Manila', 'Solaire', 'City of Dreams'];
+  const empG = emp.map(c => ({ n: c, u: LE(c), emp: 1 }));
+  const abroadRoute = m.abroad_only || tags.includes('Abroad route too');
+  let main, groups;
+  if (m.abroad_only) {
+    const d = DEST[dest] || [{ n: 'LinkedIn', u: L('') }];
+    main = d; groups = [['Philippine boards', ph.slice(0, 3)]];
+  } else {
+    main = ph.slice(0, 3);
+    groups = [['Philippines', ph.slice(3).concat(gov)], [j.id === 'casino_host' || AIR.includes(j.id) ? 'Employers' : 'Hotel groups', empG],
+      ['Abroad', isTech() ? techAbroad : abroadRoute ? routeAbroad : []]];
+  }
+  groups = groups.filter(g => g[1].length);
+  return { main, groups, dmw: !isTech() && abroadRoute, n: groups.reduce((a, g) => a + g[1].length, 0) };
+}
+function jobLinks(j, i) {
+  const f = sitesFor(j), a = x => `<a class="btn${x.emp ? ' emp' : ''}" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`;
+  const groups = [[j.market && j.market.abroad_only ? 'Find jobs · abroad' : 'Find jobs · Philippines', f.main.concat(f.groups[0] && f.groups[0][0] === 'Philippines' ? f.groups[0][1] : [])]]
+    .concat(f.groups.filter(g => g[0] !== 'Philippines').map(g => [g[0] === 'More abroad' ? 'More abroad' : g[0], g[1]]));
+  const host = u => { const h = new URL(u).hostname.replace(/^www\./, ''); return h === 'linkedin.com' ? 'linkedin.com/jobs' : h; };
+  const doms = [...new Set(groups[0][1].filter(x => !x.emp && !/dmw\.gov|csc\.gov/.test(x.u)).map(x => host(x.u)))];
+  const where = j.market && j.market.abroad_only ? (j.market.destination === 'Cruise ship' ? 'cruise' : j.market.destination || '') : 'Philippines';
+  const gq = `"${jobQ(j)}" ${where} (${doms.map(d => 'site:' + d).join(' OR ')})`;
+  return `<div class="fj"><h4>Find jobs</h4><a class="btn primary all" href="https://www.google.com/search?q=${encodeURIComponent(gq)}" target="_blank" rel="noopener">Search all ${doms.length} sites at once</a>
+    <p class="mute" style="font-size:13px;margin:0">Or search one site:</p>${groups.filter(g => g[1].length).map(g => `<h4>${esc(g[0])}</h4><div class="g2">${g[1].map(a).join('')}</div>`).join('')}
+    <button class="btn ai" disabled title="Coming soon">AI job search · coming soon</button>
+    ${f.dmw ? `<div class="warn">Going abroad? Check the agency and its job order on <a href="https://dmw.gov.ph/inquiry/approved-job-orders" target="_blank" rel="noopener">DMW</a> before paying anything.</div>` : ''}
+  </div>`;
+}
 function whyText(r) {
   const g = d => D.trait_model.dimensions[d].group, hi = w => w.u > 0.5;
   const parts = r.why.map(w => ['skills', 'style'].includes(g(w.d)) ? `${hi(w) ? 'plenty of' : 'little'} ${low(w.d)}`
@@ -598,6 +669,7 @@ function renderResults() {
         ${isTech() ? `<div class="kv"><span>Global median<b>${usd(m.global_median_usd)}/yr</b></span><span>PH openings<b>${PRES[m.ph_market_presence]}</b></span><span>Remote<b>${pct(m.remote_friendliness)}%</b></span><span>Pay data<b>${esc(m.pay_confidence)}</b></span></div>`
           : `<div class="kv"><span>Where<b>${esc(m.destination || 'Philippines')}</b></span><span>Openings<b>${PRES[m.ph_market_presence]}</b></span><span>In Bicol / provinces<b>${m.abroad_only ? 'n/a' : PRES[m.bicol_presence]}</b></span><span>Pay data<b>${esc(m.pay_confidence)}</b></span></div>`}
         <div class="tags">${j.tags.filter(t => !['Hot', 'Growing', 'Stable', 'Cooling'].includes(t)).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        ${jobLinks(j, i)}
       </div>` : ''}
     </li>`;
   }).join('');
@@ -630,7 +702,7 @@ function renderResults() {
   $('#allBtn') && ($('#allBtn').onclick = () => { showAll = !showAll; allQ = ''; openRow = showAll ? -1 : 0; renderResults(); window.scrollTo(0, 0); });
   if ($('#allq')) $('#allq').oninput = e => { allQ = e.target.value; const pos = e.target.selectionStart; renderResults(); const i = $('#allq'); i.focus(); i.setSelectionRange(pos, pos); };
   document.querySelectorAll('.rowbtn').forEach(b => b.onclick = () => { const i = +b.dataset.i; openRow = openRow === i ? -1 : i; renderResults(); });
-  $('#fbtn').onclick = () => { sheetOpen = !sheetOpen; renderResults(); };
+    $('#fbtn').onclick = () => { sheetOpen = !sheetOpen; renderResults(); };
   document.querySelectorAll('.chip[data-g]').forEach(c => c.onclick = () => { const g = c.dataset.g; if (filters[g] === c.dataset.v) delete filters[g]; else filters[g] = c.dataset.v; openRow = 0; renderResults(); });
   document.querySelectorAll('.chip[data-rm]').forEach(c => c.onclick = () => { delete filters[c.dataset.rm]; openRow = 0; renderResults(); });
   const cf = $('#clearF'); if (cf) cf.onclick = () => { filters = {}; renderResults(); };
