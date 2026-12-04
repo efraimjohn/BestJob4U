@@ -1,0 +1,33 @@
+# BestJob4U status
+
+Repo: https://github.com/efraimjohn/BestJob4U (main). Clone it first in new chats.
+
+## Current state (2026-12-04)
+- Three fields: Computing & IT (161 roles), Tourism & Hospitality (54, 10 abroad routes), Agribusiness & Entrepreneurship (46, 8 abroad routes).
+- Four public-facing apps from one page: the combined app (field picker) plus dedicated Tourism, Agri and Tech versions. There is also a private Data dashboard.
+- The quiz runs on the first visit only. Return visits open on the top 10, and "Retake quiz" is at the bottom of the results.
+- No accounts. Progress is kept in browser storage per app, and save codes (`BJ1…`) move it between devices.
+- Opt-in "Send result to the creator" builds a message the person sends themselves. The owner pastes it into the Data dashboard, whose database is owner-only.
+- Accuracy (simulation, noise 0.12): Tech top-10 96%; Tourism top-1 100%; Agri top-1 98%.
+
+## Decisions
+- Top 10, not 7. Never shorten the name to "BJ4U".
+- One field at a time. Cross-field roles are on the roadmap.
+- Dedicated versions: option B, own colour per version (Tourism blue #2563eb, Agri green #15803d, Tech orange #ff4f00).
+- No database in public apps: it caused a sign-in pop-up for signed-out visitors.
+- Abroad pay is converted at approximate Nov 2026 rates and counted at 60% when ranking.
+
+## Publish log
+| Date | Artifact | Version | From commit | Notes |
+|---|---|---|---|---|
+| 2026-11-27 | BestJob4U (combined) | 1795750723-1425 | pre-repo | Live. Behind dist/combined: lacks results-first on return visits. Publish when public sharing is briefly off. |
+| 2026-11-27 | BestJob4U Data | 1795750518-8638 | pre-repo | Live. Behind dist/data (same pending change). |
+| 2026-12-04 | BestJob4U Tourism | 1796353193-e9f0 | pre-repo | = dist/tourism |
+| 2026-12-04 | BestJob4U Agri | 1796353195-1c11 | pre-repo | = dist/agri |
+| 2026-12-04 | BestJob4U Tech | 1796353196-b301 | pre-repo | = dist/tech |
+| 2026-12-04 | BestJob4U v2 mocks (canvas) | 1796352828-a47a | pre-repo | = mocks/canvas |
+
+## Artifact slugs
+- combined `5e0635f4-f90e-4987-aa57-7d103d789e0d` · data `0253ef8d-c548-4bb2-9594-d5acdee8ab97`
+- tourism `95209796-ec53-4515-97bb-ed4498018202` · agri `6fdd2b0e-0c0e-4804-b87b-ae09385b2357` · tech `679a0172-3a61-4083-9e4e-baedee00bd9e`
+- mocks canvas `3971e7c1-ccdc-4dc4-9a36-cd247b533fc6`
