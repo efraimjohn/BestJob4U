@@ -32,7 +32,7 @@ Repo: https://github.com/efraimjohn/BestJob4U (main). Clone it first in new chat
 - Mynimo and Prosple block automated checks → homepage links. Agri catalog not done yet.
 
 ## Browse (Jobs tab), 2026-12-04
-- Option A: ranked list, search, All/PH/Abroad/Fresh grad, demand bars. Sort = demandScore() from research data (demand_rank, PH presence, pay). Pending: real posting counts per role (needs Grok; JobStreet/Indeed block Claude's fetches).
+- Option A: ranked list, search, All/PH/Abroad/Fresh grad, demand bars. Sort = demandScore() from research data (demand_rank, PH presence, pay). Real posting counts: POSTPONED (2026-12-04). Grok run blocked too (3/10 rows; JobStreet/Indeed bot checks, LinkedIn caps at 1000+). Prompt kept at research/prompts/grok_posting_counts.md. Fallback idea: finer 1–10 demand scores from existing research.
 - Tech "Abroad" filter only finds 1 role (tech uses market=Global differently); consider "Remote" for Tech.
 
 ## Publish log
