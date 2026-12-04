@@ -24,11 +24,11 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding-left:max(14px,4vw);padding-right:max(14px,4vw)}
 header{background:#0b0b0c;color:#f1f1f2;border-bottom:1px solid #2a2c30}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:56px;padding-right:max(8px,4vw)}
-.brand{font-weight:800;font-size:clamp(17px,2.2vw,21px);letter-spacing:-.02em;text-decoration:none;color:#f1f1f2;white-space:nowrap}
+.brand{flex-shrink:0;font-weight:800;font-size:clamp(17px,2.2vw,21px);letter-spacing:-.02em;text-decoration:none;color:#f1f1f2;white-space:nowrap}
 .brand b{color:var(--acc)}
 nav{display:flex}
 nav a{color:#a3a6ad;text-decoration:none;padding:10px clamp(7px,1.2vw,14px);border-radius:8px;min-height:44px;display:inline-flex;align-items:center;font-size:14px;white-space:nowrap}
-@media (max-width:430px){nav a{padding:10px 5px;font-size:13.5px}header .wrap{gap:4px}}
+@media (max-width:430px){nav a{padding:10px 4px;font-size:13px}header .wrap{gap:2px;padding-left:10px}.brand{font-size:15px}}
 nav a[aria-current=page]{color:#f1f1f2;background:#26282c}
 nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 main{padding-block:clamp(20px,3vw,40px) 48px;overflow-x:clip}
