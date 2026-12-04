@@ -31,6 +31,10 @@ Repo: https://github.com/efraimjohn/BestJob4U (main). Clone it first in new chat
 - Abroad-only roles: no current postings found (Dec 2026) → licensed agencies + WorkAbroad.ph + DMW check.
 - Mynimo and Prosple block automated checks → homepage links. Agri catalog not done yet.
 
+## Browse (Jobs tab), 2026-12-04
+- Option A: ranked list, search, All/PH/Abroad/Fresh grad, demand bars. Sort = demandScore() from research data (demand_rank, PH presence, pay). Pending: real posting counts per role (needs Grok; JobStreet/Indeed block Claude's fetches).
+- Tech "Abroad" filter only finds 1 role (tech uses market=Global differently); consider "Remote" for Tech.
+
 ## Publish log
 | Date | Artifact | Version | From commit | Notes |
 |---|---|---|---|---|
@@ -51,6 +55,9 @@ Repo: https://github.com/efraimjohn/BestJob4U (main). Clone it first in new chat
 | 2026-12-04 | BestJob4U Tourism | 1796375787-0e19 | c75a07c | Per-role sources: search keywords, OnlineJobs/Mynimo/Prosple/Talent/FB hoteliers, employer pages, DMW-licensed agencies, start-a-business path |
 | 2026-12-04 | BestJob4U Agri | 1796375789-2e13 | c75a07c | Shared page only (WorkAbroad.ph in abroad group) |
 | 2026-12-04 | BestJob4U Tech | 1796375790-9440 | c75a07c | Shared page only |
+| 2026-12-04 | BestJob4U Tourism | 1796376300-1b57 | bb63802 | "Jobs" tab: browse all 54 by demand (option A) |
+| 2026-12-04 | BestJob4U Agri | 1796376302-8a6d | bb63802 | Same Jobs tab (46) |
+| 2026-12-04 | BestJob4U Tech | 1796376304-f962 | bb63802 | Same Jobs tab (161) |
 | 2026-12-04 | BestJob4U v2 mocks (canvas) | 1796352828-a47a | pre-repo | = mocks/canvas |
 
 ## Artifact slugs
