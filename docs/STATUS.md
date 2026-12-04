@@ -21,6 +21,11 @@ Repo: https://github.com/efraimjohn/BestJob4U (main). Clone it first in new chat
 ## Pending
 - Combined app + Data page: publish results-first and wording fixes when public sharing is briefly off.
 
+## Decisions (find jobs, 2026-12-04)
+- Option A: all site groups shown in the card as equal plain buttons; one "Search all N sites" Google site: search on top.
+- AI search: pill button at the bottom, disabled, "coming soon"; no gradient colour yet (Soup: "not that good yet").
+- Combined app gets it on its next publish (blocked until public sharing is briefly off).
+
 ## Publish log
 | Date | Artifact | Version | From commit | Notes |
 |---|---|---|---|---|
@@ -35,6 +40,9 @@ Repo: https://github.com/efraimjohn/BestJob4U (main). Clone it first in new chat
 | 2026-12-04 | BestJob4U Tourism | 1796354387-820d | (this commit) | See all 54 ranked + search |
 | 2026-12-04 | BestJob4U Agri | 1796354388-56c1 | (this commit) | See all 46 ranked + search |
 | 2026-12-04 | BestJob4U Tech | 1796354390-a087 | (this commit) | See all 161 ranked + search |
+| 2026-12-04 | BestJob4U Tourism | 1796355332-6529 | 30d02cc | Find jobs: Search all (Google) + PH / employers / abroad site groups, DMW note, AI search pill "coming soon" |
+| 2026-12-04 | BestJob4U Agri | 1796355334-9495 | 30d02cc | Same find-jobs section |
+| 2026-12-04 | BestJob4U Tech | 1796355335-4d72 | 30d02cc | Same find-jobs section (Soup's Quest source list for abroad) |
 | 2026-12-04 | BestJob4U v2 mocks (canvas) | 1796352828-a47a | pre-repo | = mocks/canvas |
 
 ## Artifact slugs
