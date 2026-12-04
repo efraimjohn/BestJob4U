@@ -13,12 +13,12 @@ Repo: https://github.com/efraimjohn/BestJob4U (main). Clone it first in new chat
 ## Decisions
 - Top 10, not 7. Never shorten the name to "BJ4U".
 - One field at a time. Cross-field roles are on the roadmap.
+- "See all N ranked": option B, a separate full ranked list with search and "Back to my top 10" (mocks/see_all_options.png).
 - Dedicated versions: option B, own colour per version (Tourism blue #2563eb, Agri green #15803d, Tech orange #ff4f00).
 - No database in public apps: it caused a sign-in pop-up for signed-out visitors.
 - Abroad pay is converted at approximate Nov 2026 rates and counted at 60% when ranking.
 
 ## Pending
-- "See all 54 ranked" button: options A (expand below top 10) / B (separate list + search) in mocks/see_all_options.png. Waiting for Soup's pick. Engine already supports `results(..., {all:true})`.
 - Combined app + Data page: publish results-first and wording fixes when public sharing is briefly off.
 
 ## Publish log
@@ -32,6 +32,9 @@ Repo: https://github.com/efraimjohn/BestJob4U (main). Clone it first in new chat
 | 2026-12-04 | BestJob4U Tourism | 1796354271-60d8 | (this commit) | Wording fixes: no confidence %, "in the Philippines and abroad", clearer Why line |
 | 2026-12-04 | BestJob4U Agri | 1796354273-1282 | (this commit) | Same wording fixes |
 | 2026-12-04 | BestJob4U Tech | 1796354275-25d5 | (this commit) | Same wording fixes |
+| 2026-12-04 | BestJob4U Tourism | 1796354387-820d | (this commit) | See all 54 ranked + search |
+| 2026-12-04 | BestJob4U Agri | 1796354388-56c1 | (this commit) | See all 46 ranked + search |
+| 2026-12-04 | BestJob4U Tech | 1796354390-a087 | (this commit) | See all 161 ranked + search |
 | 2026-12-04 | BestJob4U v2 mocks (canvas) | 1796352828-a47a | pre-repo | = mocks/canvas |
 
 ## Artifact slugs

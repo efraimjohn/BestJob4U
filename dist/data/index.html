@@ -191,6 +191,7 @@ let ROOT = { field: null, byField: {}, savedAt: 0 };
 let S = slot();
 const cache = {};
 let mode = 'start';        // quiz view: 'start' | 'run'
+let showAll = false, allQ = '';   // "See all N ranked" view (design option B: separate list + search)
 let pending = {}, filters = {}, sheetOpen = false, openRow = 0, sendOpen = false, sendName = '';
 let store = { db: null, ref: null, where: 'browser', busy: false, again: false };
 
@@ -254,7 +255,7 @@ async function setField(id, keepScroll) {
   const c = await loadField(id);
   if (ROOT.field && ROOT.field !== id) ROOT.byField[ROOT.field] = S;
   ROOT.field = id; D = c.D; QD = c.QD; E = c.E; S = ROOT.byField[id] || slot(); ROOT.byField[id] = S;
-  filters = {}; sheetOpen = false; openRow = 0; mode = 'start';
+  filters = {}; sheetOpen = false; openRow = 0; mode = 'start'; showAll = false; allQ = '';
   renderStatic(); route(keepScroll);
 }
 const hasAdaptive = () => S.answers.some(a => E.qById[a.qid] && adaptiveTypes.includes(E.qById[a.qid].type) && a.opt != null);
@@ -573,18 +574,20 @@ function renderResults() {
   if (!hasAdaptive()) { v.innerHTML = `<div class="narrow"><h1>No results yet</h1><p>Take the quiz first. Results appear here and are saved with your progress.</p><a class="btn primary" href="#quiz">Go to the quiz</a></div>`; return; }
   const filt = j => Object.values(filters).every(t => j.tags.includes(t));
   const FGx = (D.ui && D.ui.filter_groups) || FG;
-  const res = Engine.results(E, S.answers, { filter: filt, n: 10 });
+  const res = Engine.results(E, S.answers, { filter: filt, n: 10, all: showAll });
+  const q = allQ.trim().toLowerCase();
+  const shown = res.top.map((r, i) => ({ r, i })).filter(x => !showAll || !q || x.r.job.title.toLowerCase().includes(q));
   const st = res.state;
   const mk = st.ctx.market; const mkName = (D.ui && D.ui.market_names) ? D.ui.market_names[mk] : mk === 'PH' ? 'Philippine' : mk === 'Global' ? 'global' : 'Philippine and global';
   const active = Object.entries(filters);
-  const items = res.top.map((r, i) => {
+  const items = shown.map(({ r, i }) => {
     const j = r.job, m = j.market, open = i === openRow;
     const gaps = r.gaps.length ? `<p><b>Skills to build:</b> ${r.gaps.map(g => esc(low(g.d))).join(', ')}.</p>` : '';
     const fr = r.friction.length ? `<p><b>Watch out:</b> ${r.friction.map(f => `needs ${f.j > f.u ? 'more' : 'less'} ${esc(low(f.d))} than you prefer`).join('; ')}.</p>` : '';
     const yrs = (r.yearsShort ? `<p><b>Experience:</b> usually wants ${j.min_years}+ years.</p>` : '') + (r.langGap ? `<p><b>Language:</b> ${isTech() ? 'needs JLPT N3 to apply, N2 for most dev roles.' : 'needs about JLPT N4 plus the skills test for this visa.'}</p>` : '') + (!isTech() && j.requirements ? `<p><b>Requirements:</b> ${esc(j.requirements)}.</p>` : '') + (!isTech() && m.abroad_pay ? `<p><b>Abroad:</b> ${esc(m.abroad_pay)}.</p>` : '');
     return `<li class="${open ? 'open' : ''}">
       <button class="rowbtn cols3" data-i="${i}" aria-expanded="${open}">
-        <span class="rk">${i + 1}</span>
+        <span class="rk" ${i >= 10 ? 'style="color:var(--mute);font-weight:600"' : ''}>${i + 1}</span>
         <span><span class="t">${esc(j.title)}</span><span class="sub"><span class="badge ${m.demand}">${DL[m.demand]}</span><span class="pay">${m.ph_senior_monthly_php[0] ? php(m.ph_senior_monthly_php[0]) + '–' : 'up to '}${php(m.ph_senior_monthly_php[1])}${m.destination ? ' · ' + esc(m.destination) : ''}</span></span></span>
         <span class="ft">${pct(r.fit)}%<small>fit</small></span>
       </button>
@@ -601,14 +604,17 @@ function renderResults() {
     .map(d => ({ d, u: st.est[d], c: st.conf[d] })).filter(x => x.c > 0.2).sort((a, b) => Math.abs(b.u - .5) - Math.abs(a.u - .5)).slice(0, 10)
     .map(x => `<div class="prow"><span>${esc(lab(x.d))}</span><span class="bar"><i style="width:${pct(x.u)}%"></i></span></div>`).join('');
   v.innerHTML = `<div class="narrow">
-    <div class="rhead"><h1>Your top 10</h1><span class="mute" style="font-size:13px">Based on ${S.answers.length} answers</span></div>
+    <div class="rhead"><h1>${showAll ? `All ${res.top.length} roles, ranked` : 'Your top 10'}</h1><span class="mute" style="font-size:13px">Based on ${S.answers.length} answers</span></div>
     <p class="mute" style="margin:8px 0 0;font-size:15px">${esc(FD().name)} · ranked by trait fit, then by demand ${isTech() ? `in the ${mkName} market` : mk === 'Global' ? 'abroad' : `in ${mkName}`}. ${isTech() ? 'PH pay is monthly base for a senior hire.' : 'Pay is monthly: entry to experienced in the Philippines; abroad pay is gross, converted to pesos.'}</p>
     ${res.issues.length ? `<div class="notice">Some answers pulled in opposite directions on ${[...new Set(res.issues.map(i => esc(low(i.dim))))].join(', ')}, so those traits are less certain.</div>` : ''}
     <div class="fbar"><button class="chip ${sheetOpen || active.length ? 'on' : ''}" id="fbtn" aria-expanded="${sheetOpen}">Filters${active.length ? ' · ' + active.length : ''}</button>
       ${active.map(([g, t]) => `<button class="chip x" data-rm="${esc(g)}" aria-label="Remove filter ${esc(t)}">${esc(t)} <span aria-hidden="true">✕</span></button>`).join('')}</div>
     ${sheetOpen ? `<div class="panel sheet">${Object.entries(FGx).map(([g, opts]) => `<div class="fgroup"><span>${g}</span>${opts.map(o => `<button class="chip" data-g="${g}" data-v="${esc(o)}" aria-pressed="${filters[g] === o}">${esc(o)}</button>`).join('')}</div>`).join('')}</div>` : ''}
+    ${showAll ? `<div class="row" style="margin-top:12px"><button class="btn" id="allBtn">← Back to my top 10</button></div>
+      <input class="search" id="allq" type="search" placeholder="Search roles" aria-label="Search roles" value="${esc(allQ)}" style="margin-top:12px">` : ''}
     ${items ? `<div class="cols3 lhead"><span>#</span><span>Role · demand · ${isTech() ? 'PH senior pay/mo' : 'pay/mo'}</span><span>Fit</span></div><ol class="list">${items}</ol>
-      <p class="mute" style="font-size:13px;margin:10px 0 0">Tap a role to expand it.</p>`
+      <p class="mute" style="font-size:13px;margin:10px 0 0">Tap a role to expand it.</p>
+      ${showAll ? '' : `<div class="row" style="margin-top:12px"><button class="btn" id="allBtn">See all ${D.jobs.length} ranked</button></div>`}`
       : `<p>No roles match all selected filters.</p><button class="btn" id="clearF">Clear filters</button>`}
     <div class="row" style="margin-top:18px"><button class="btn" id="copy">Copy list</button><button class="btn" id="redo">Retake quiz</button><a class="btn" href="#settings">Save code</a><button class="btn" id="sendBtn" aria-expanded="${sendOpen}">Send result to the creator</button><span class="mute" id="copied" aria-live="polite"></span></div>
     ${sendOpen ? `<div class="panel sendbox" id="sendBox"><h3 style="margin:0">Send your result to the creator</h3>
@@ -620,6 +626,8 @@ function renderResults() {
     <details><summary>Your profile</summary><p class="mute" style="font-size:14px;margin:0 0 6px">Your strongest signals, 0 (left) to 100 (right).</p>${prof}</details>
     ${res.excluded.length ? `<p class="mute" style="font-size:14px">${res.excluded.length} roles were removed by your dealbreakers${isTech() ? '' : ' or market choice'}.</p>` : ''}
   </div>`;
+  $('#allBtn') && ($('#allBtn').onclick = () => { showAll = !showAll; allQ = ''; openRow = showAll ? -1 : 0; renderResults(); window.scrollTo(0, 0); });
+  if ($('#allq')) $('#allq').oninput = e => { allQ = e.target.value; const pos = e.target.selectionStart; renderResults(); const i = $('#allq'); i.focus(); i.setSelectionRange(pos, pos); };
   document.querySelectorAll('.rowbtn').forEach(b => b.onclick = () => { const i = +b.dataset.i; openRow = openRow === i ? -1 : i; renderResults(); });
   $('#fbtn').onclick = () => { sheetOpen = !sheetOpen; renderResults(); };
   document.querySelectorAll('.chip[data-g]').forEach(c => c.onclick = () => { const g = c.dataset.g; if (filters[g] === c.dataset.v) delete filters[g]; else filters[g] = c.dataset.v; openRow = 0; renderResults(); });
@@ -635,7 +643,7 @@ function renderResults() {
   }
   $('#redo').onclick = () => { S.answers = []; S.done = false; persist(); mode = 'run'; location.hash = '#quiz'; };
   $('#copy').onclick = async () => {
-    const txt = 'BestJob4U (' + FD().name + '), my top 10\n' + res.top.map((r, i) => `${i + 1}. ${r.job.title} (fit ${pct(r.fit)}%, ${DL[r.job.market.demand]} demand)`).join('\n');
+    const txt = 'BestJob4U (' + FD().name + '), my top 10\n' + res.top.slice(0, 10).map((r, i) => `${i + 1}. ${r.job.title} (fit ${pct(r.fit)}%, ${DL[r.job.market.demand]} demand)`).join('\n');
     try { await navigator.clipboard.writeText(txt); $('#copied').textContent = 'Copied.'; } catch { $('#copied').textContent = 'Copy was blocked by the browser.'; }
   };
 }
