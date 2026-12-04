@@ -58,6 +58,10 @@ Repo: https://github.com/efraimjohn/BestJob4U (main). Clone it first in new chat
 | 2026-12-04 | BestJob4U Tourism | 1796376300-1b57 | bb63802 | "Jobs" tab: browse all 54 by demand (option A) |
 | 2026-12-04 | BestJob4U Agri | 1796376302-8a6d | bb63802 | Same Jobs tab (46) |
 | 2026-12-04 | BestJob4U Tech | 1796376304-f962 | bb63802 | Same Jobs tab (161) |
+| 2026-12-04 | BestJob4U Tourism | 1796376925-4f95 | 6bbaf65 | Header fix (logo clipped at 360–390px) |
+| 2026-12-04 | BestJob4U Agri | 1796376926-bdca | 6bbaf65 | Header fix |
+| 2026-12-04 | BestJob4U Tech | 1796376928-6d9b | 6bbaf65 | Header fix |
+| 2026-12-04 | Tourism single file (sent, not published) | dist/single/BestJob4U-Tourism.html | 6bbaf65 | Offline HTML + guide JPEG for Soup's sister |
 | 2026-12-04 | BestJob4U v2 mocks (canvas) | 1796352828-a47a | pre-repo | = mocks/canvas |
 
 ## Artifact slugs
