@@ -26,6 +26,11 @@ Repo: https://github.com/efraimjohn/BestJob4U (main). Clone it first in new chat
 - AI search: pill button at the bottom, disabled, "coming soon"; no gradient colour yet (Soup: "not that good yet").
 - Combined app gets it on its next publish (blocked until public sharing is briefly off).
 
+## Job sources (2026-12-04)
+- Tourism catalog lives in src/index.html (T_ROLE / T_EMP / T_SITE). Research inputs: research/sources/ (Grok v1/v2, Gemini batch 1 + 15–54 follow-up). Gemini credits ran out; roles 15–54 were finished with own checks.
+- Abroad-only roles: no current postings found (Dec 2026) → licensed agencies + WorkAbroad.ph + DMW check.
+- Mynimo and Prosple block automated checks → homepage links. Agri catalog not done yet.
+
 ## Publish log
 | Date | Artifact | Version | From commit | Notes |
 |---|---|---|---|---|
@@ -43,6 +48,9 @@ Repo: https://github.com/efraimjohn/BestJob4U (main). Clone it first in new chat
 | 2026-12-04 | BestJob4U Tourism | 1796355332-6529 | 30d02cc | Find jobs: Search all (Google) + PH / employers / abroad site groups, DMW note, AI search pill "coming soon" |
 | 2026-12-04 | BestJob4U Agri | 1796355334-9495 | 30d02cc | Same find-jobs section |
 | 2026-12-04 | BestJob4U Tech | 1796355335-4d72 | 30d02cc | Same find-jobs section (Soup's Quest source list for abroad) |
+| 2026-12-04 | BestJob4U Tourism | 1796375787-0e19 | c75a07c | Per-role sources: search keywords, OnlineJobs/Mynimo/Prosple/Talent/FB hoteliers, employer pages, DMW-licensed agencies, start-a-business path |
+| 2026-12-04 | BestJob4U Agri | 1796375789-2e13 | c75a07c | Shared page only (WorkAbroad.ph in abroad group) |
+| 2026-12-04 | BestJob4U Tech | 1796375790-9440 | c75a07c | Shared page only |
 | 2026-12-04 | BestJob4U v2 mocks (canvas) | 1796352828-a47a | pre-repo | = mocks/canvas |
 
 ## Artifact slugs
